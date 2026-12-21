@@ -1,54 +1,33 @@
 
 
-let students = [];
-
 function addStudent() {
 
-    let id = document.getElementById("sid").value;
-    let name = document.getElementById("name").value;
-    let address = document.getElementById("address").value;
-    let phone = document.getElementById("phone").value;
-    let studentClass = document.getElementById("class").value;
+    const id = document.getElementById("sid").value.trim();
+    const name = document.getElementById("name").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const studentClass = document.getElementById("class").value.trim();
 
-    if (!id || !name) {
-        alert("Please enter Student ID and Name");
+    if (id === "" || name === "") {
+        alert("Student ID and Name are required!");
         return;
     }
 
-    let student = {
-        id: id,
-        name: name,
-        address: address,
-        phone: phone,
-        class: studentClass
-    };
+    const table = document.getElementById("studentList");
 
-    students.push(student);
+    const row = document.createElement("tr");
 
-    displayStudents();
+    [id, name, address, phone, studentClass].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+    });
+
+    table.appendChild(row);
 
     document.querySelectorAll("input").forEach(input => {
         input.value = "";
     });
-}
 
-function displayStudents() {
-
-    let list = document.getElementById("studentList");
-
-    list.innerHTML = "";
-
-    students.forEach(student => {
-
-        let row = `
-        <tr>
-            <td>${student.id}</td>
-            <td>${student.name}</td>
-            <td>${student.address}</td>
-            <td>${student.phone}</td>
-            <td>${student.class}</td>
-        </tr>`;
-
-        list.innerHTML += row;
-    });
+    alert("Student Added Successfully!");
 }

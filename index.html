@@ -2,28 +2,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Website</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Welcome to My Website</h1>
+<h1>Student Management System</h1>
 
-    <p>I am learning Web Development.</p>
+<div class="form">
+    <input id="sid" placeholder="Student ID">
+    <input id="name" placeholder="Student Name">
+    <input id="address" placeholder="Address">
+    <input id="phone" placeholder="Phone Number">
+    <input id="class" placeholder="Class">
 
-    <h2>HTML CSS JavaScript</h2>
+    <button onclick="addStudent()">Add Student</button>
+</div>
 
-    <button onclick="showMessage()">
-        Click Here
-    </button>
+<h2>Student List</h2>
 
-    <p id="message"></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Address</th>
+<th>Phone</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody id="studentList"></tbody>
+</table>
 
-    <script src="script.js"></script>
-
+<script src="script.js"></script>
 </body>
 </html>
+
 
 

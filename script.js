@@ -416,3 +416,24 @@ function importStudents() {
 
     reader.readAsText(file, "UTF-8");
 }
+function backupData() {
+
+    const backup = JSON.stringify(students, null, 2);
+
+    const blob = new Blob([backup], {
+        type: "application/json"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Student_Backup.json";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    alert("Backup downloaded successfully!");
+}

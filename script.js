@@ -342,3 +342,69 @@ function exportStudents() {
 
     URL.revokeObjectURL(url);
 }
+function importStudents() {
+
+    const fileInput = document.getElementById("csvFile");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please select a CSV file!");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const lines = event.target.result
+            .replace(/^\uFEFF/, "")
+            .trim()
+            .split(/\r?\n/);
+
+        const imported = lines.slice(1);
+
+        let count = 0;
+
+        imported.forEach(line => {
+
+            const values = line.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g);
+
+            if (!values) return;
+
+            const data = values
+                .map(v => v.replace(/,$/, ""))
+                .map(v => v.startsWith('"') && v.endsWith('"')
+                    ? v.slice(1, -1).replace(/""/g, '"')
+                    : v
+                );
+
+            if (data.length !== 5) return;
+
+            const [id, name, address, phone, studentClass] = data;
+
+            if (!id || !name) return;
+
+            if (students.some(s => String(s.id) === id)) return;
+
+            students.push({
+                id,
+                name,
+                address,
+                phone,
+                class: studentClass
+            });
+
+            count++;
+        });
+
+        saveStudents();
+        displayStudents();
+        updateDashboard();
+
+        alert(count + " students imported successfully!");
+
+        fileInput.value = "";
+    };
+
+    reader.readAsText(file, "UTF-8");
+}

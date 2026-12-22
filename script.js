@@ -75,6 +75,7 @@ function addStudent() {
     });
 
     saveStudents();
+    updateDashboard();
     displayStudents();
 
     document.querySelectorAll("input").forEach(input => {
@@ -138,7 +139,7 @@ function updateStudent() {
     };
 
     saveStudents();
-
+    updateDashboard();
     document.getElementById("editForm").style.display = "none";
 
     editingIndex = -1;
@@ -166,6 +167,7 @@ function deleteStudent(index) {
     students.splice(index, 1);
 
     saveStudents();
+    updateDashboard();
     displayStudents();
 
     alert("Student Deleted!");

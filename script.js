@@ -119,3 +119,63 @@ function deleteStudent(index) {
 }
 
 displayStudents();
+
+function searchStudent() {
+
+    const searchText = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    const table = document.getElementById("studentList");
+
+    table.innerHTML = "";
+
+    const filteredStudents = students.filter(student => {
+
+        return (
+            student.id.toLowerCase().includes(searchText) ||
+            student.name.toLowerCase().includes(searchText)
+        );
+
+    });
+
+    filteredStudents.forEach(student => {
+
+        const index = students.indexOf(student);
+
+        const row = document.createElement("tr");
+
+        [
+            student.id,
+            student.name,
+            student.address,
+            student.phone,
+            student.class
+        ].forEach(value => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+
+        });
+
+        const actionCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.onclick = () => editStudent(index);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = () => deleteStudent(index);
+
+        actionCell.appendChild(editButton);
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
+        table.appendChild(row);
+
+    });
+}
+

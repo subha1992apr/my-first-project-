@@ -47,3 +47,18 @@ th, td {
 th {
     color: #39e6a0;
 }
+
+#searchInput {
+    width: 90%;
+    max-width: 400px;
+    padding: 12px;
+    margin: 15px auto;
+    border: 2px solid #39e6a0;
+    border-radius: 8px;
+    display: block;
+    font-size: 16px;
+}
+
+button {
+    margin: 5px;
+}

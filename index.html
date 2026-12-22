@@ -92,6 +92,17 @@
 <button onclick="importStudents()">
     Import Students
 </button>
+<h2>Data Backup & Restore</h2>
+
+<button onclick="backupData()">
+    Download Backup
+</button>
+
+<input type="file" id="backupFile" accept=".json">
+
+<button onclick="restoreData()">
+    Restore Backup
+</button>
 <table>
     <thead>
         <tr>

@@ -21,6 +21,34 @@
     <button onclick="addStudent()">Add Student</button>
 </div>
 
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <h1 id="totalStudents">0</h1>
+    </div>
+
+    <div class="card">
+        <h3>Class XI</h3>
+        <h1 id="classXI">0</h1>
+    </div>
+
+    <div class="card">
+        <h3>Class XII</h3>
+        <h1 id="classXII">0</h1>
+    </div>
+
+</div>
+
+<h2>Filter Students</h2>
+
+<select id="classFilter" onchange="filterByClass()">
+    <option value="all">All Classes</option>
+    <option value="XI">Class XI</option>
+    <option value="XII">Class XII</option>
+</select>
+
+
 <h2>Student List</h2>
 
 <input

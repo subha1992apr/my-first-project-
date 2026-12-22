@@ -84,22 +84,75 @@ function addStudent() {
     alert("Student Added!");
 }
 
+
+let editingIndex = -1;
+
 function editStudent(index) {
+
+    editingIndex = index;
 
     const student = students[index];
 
-    const newName = prompt("Enter New Name:", student.name);
+    document.getElementById("editId").value = student.id;
+    document.getElementById("editName").value = student.name;
+    document.getElementById("editAddress").value = student.address;
+    document.getElementById("editPhone").value = student.phone;
+    document.getElementById("editClass").value = student.class;
 
-    if (newName === null || newName.trim() === "") {
+    document.getElementById("editForm").style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
+function updateStudent() {
+
+    if (editingIndex === -1) return;
+
+    const id = document.getElementById("editId").value.trim();
+    const name = document.getElementById("editName").value.trim();
+
+    const address = document.getElementById("editAddress").value.trim();
+    const phone = document.getElementById("editPhone").value.trim();
+    const studentClass = document.getElementById("editClass").value.trim();
+
+    if (!id || !name) {
+        alert("ID and Name are required!");
         return;
     }
 
-    student.name = newName.trim();
+    const duplicate = students.some((student, index) =>
+        student.id === id && index !== editingIndex
+    );
+
+    if (duplicate) {
+        alert("This Student ID already exists!");
+        return;
+    }
+
+    students[editingIndex] = {
+        id: id,
+        name: name,
+        address: address,
+        phone: phone,
+        class: studentClass
+    };
 
     saveStudents();
+
+    document.getElementById("editForm").style.display = "none";
+
+    editingIndex = -1;
+
     displayStudents();
 
-    alert("Student Updated!");
+    alert("Student Updated Successfully!");
+}
+
+function cancelEdit() {
+
+    document.getElementById("editForm").style.display = "none";
+
+    editingIndex = -1;
 }
 
 function deleteStudent(index) {

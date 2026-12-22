@@ -232,3 +232,70 @@ function searchStudent() {
     });
 }
 
+
+function updateDashboard() {
+
+    document.getElementById("totalStudents").textContent =
+        students.length;
+
+    document.getElementById("classXI").textContent =
+        students.filter(s => s.class.toUpperCase() === "XI").length;
+
+    document.getElementById("classXII").textContent =
+        students.filter(s => s.class.toUpperCase() === "XII").length;
+}
+
+function filterByClass() {
+
+    const selectedClass =
+        document.getElementById("classFilter").value;
+
+    const filtered = selectedClass === "all"
+        ? students
+        : students.filter(s =>
+            s.class.toUpperCase() === selectedClass
+        );
+
+    const table = document.getElementById("studentList");
+
+    table.innerHTML = "";
+
+    filtered.forEach(student => {
+
+        const index = students.indexOf(student);
+
+        const row = document.createElement("tr");
+
+        [
+            student.id,
+            student.name,
+            student.address,
+            student.phone,
+            student.class
+        ].forEach(value => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+
+        });
+
+        const actionCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.onclick = () => editStudent(index);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = () => deleteStudent(index);
+
+        actionCell.appendChild(editButton);
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
+        table.appendChild(row);
+    });
+}
+
+updateDashboard();

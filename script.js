@@ -501,3 +501,32 @@ function restoreData() {
 
     reader.readAsText(file);
 }
+function login() {
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const message =
+        document.getElementById("loginMessage");
+
+    if (username === "admin" && password === "12345") {
+
+        document.getElementById("loginSection").style.display = "none";
+
+        document.getElementById("mainContent").style.display = "block";
+
+        message.textContent = "";
+
+        displayStudents();
+        updateDashboard();
+
+    } else {
+
+        message.textContent = "Invalid Username or Password!";
+        message.style.color = "red";
+
+    }
+}

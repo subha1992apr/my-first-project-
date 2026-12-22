@@ -437,3 +437,67 @@ function backupData() {
 
     alert("Backup downloaded successfully!");
 }
+function restoreData() {
+
+    const fileInput = document.getElementById("backupFile");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please select backup file!");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        try {
+
+            const backup = JSON.parse(event.target.result);
+
+            if (!Array.isArray(backup)) {
+                throw new Error("Invalid backup");
+            }
+
+            const valid = backup.every(s =>
+                s &&
+                s.id !== undefined &&
+                s.name &&
+                s.address !== undefined &&
+                s.phone !== undefined &&
+                s.class !== undefined
+            );
+
+            if (!valid) {
+                throw new Error("Invalid student data");
+            }
+
+            const ids = backup.map(s => String(s.id));
+
+            if (new Set(ids).size !== ids.length) {
+                throw new Error("Duplicate IDs found");
+            }
+
+            if (!confirm("Restore backup? Current student data will be replaced.")) {
+                return;
+            }
+
+            students = backup;
+
+            saveStudents();
+            displayStudents();
+            updateDashboard();
+
+            alert("Backup restored successfully!");
+
+            fileInput.value = "";
+
+        } catch (error) {
+
+            alert("Invalid backup file!");
+
+        }
+    };
+
+    reader.readAsText(file);
+}

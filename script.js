@@ -1,4 +1,5 @@
 
+
 let students = JSON.parse(localStorage.getItem("students")) || [];
 
 function saveStudents() {
@@ -10,7 +11,7 @@ function displayStudents() {
     const table = document.getElementById("studentList");
     table.innerHTML = "";
 
-    students.forEach(student => {
+    students.forEach((student, index) => {
 
         const row = document.createElement("tr");
 
@@ -28,7 +29,22 @@ function displayStudents() {
 
         });
 
+        const actionCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.onclick = () => editStudent(index);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = () => deleteStudent(index);
+
+        actionCell.appendChild(editButton);
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
         table.appendChild(row);
+
     });
 }
 
@@ -46,15 +62,15 @@ function addStudent() {
     }
 
     if (students.some(student => student.id === id)) {
-        alert("This Student ID already exists!");
+        alert("Student ID already exists!");
         return;
     }
 
     students.push({
-        id: id,
-        name: name,
-        address: address,
-        phone: phone,
+        id,
+        name,
+        address,
+        phone,
         class: studentClass
     });
 
@@ -65,8 +81,41 @@ function addStudent() {
         input.value = "";
     });
 
-    alert("Student Saved Successfully!");
+    alert("Student Added!");
 }
 
-// Load saved data when website opens
+function editStudent(index) {
+
+    const student = students[index];
+
+    const newName = prompt("Enter New Name:", student.name);
+
+    if (newName === null || newName.trim() === "") {
+        return;
+    }
+
+    student.name = newName.trim();
+
+    saveStudents();
+    displayStudents();
+
+    alert("Student Updated!");
+}
+
+function deleteStudent(index) {
+
+    const confirmDelete = confirm("Delete this Student?");
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    students.splice(index, 1);
+
+    saveStudents();
+    displayStudents();
+
+    alert("Student Deleted!");
+}
+
 displayStudents();

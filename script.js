@@ -302,3 +302,43 @@ function filterByClass() {
 }
 
 updateDashboard();
+function exportStudents() {
+
+    if (students.length === 0) {
+        alert("No student data available!");
+        return;
+    }
+
+    let csv = "\uFEFF";
+
+    csv += "Student ID,Name,Address,Phone,Class\n";
+
+    students.forEach(student => {
+
+        const row = [
+            student.id,
+            student.name,
+            student.address,
+            student.phone,
+            student.class
+        ].map(value =>
+            '"' + String(value ?? "").replace(/"/g, '""') + '"'
+        );
+
+        csv += row.join(",") + "\n";
+    });
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Student_Data.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+}

@@ -46,6 +46,7 @@ function displayStudents() {
         table.appendChild(row);
 
     });
+updateDashboard();
 }
 
 function addStudent() {

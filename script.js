@@ -342,13 +342,15 @@ function exportStudents() {
 
     URL.revokeObjectURL(url);
 }
+
+
 function importStudents() {
 
     const fileInput = document.getElementById("csvFile");
     const file = fileInput.files[0];
 
     if (!file) {
-        alert("Please select a CSV file!");
+        alert("Please select CSV file!");
         return;
     }
 
@@ -356,35 +358,40 @@ function importStudents() {
 
     reader.onload = function(event) {
 
-        const lines = event.target.result
+        const text = event.target.result
             .replace(/^\uFEFF/, "")
-            .trim()
-            .split(/\r?\n/);
+            .trim();
 
-        const imported = lines.slice(1);
+        const lines = text.split(/\r?\n/);
+
+        if (lines.length < 2) {
+            alert("CSV file has no student records!");
+            return;
+        }
 
         let count = 0;
+        let duplicate = 0;
 
-        imported.forEach(line => {
+        lines.slice(1).forEach(line => {
 
-            const values = line.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g);
+            if (!line.trim()) return;
 
-            if (!values) return;
+            const data = line.split(",");
 
-            const data = values
-                .map(v => v.replace(/,$/, ""))
-                .map(v => v.startsWith('"') && v.endsWith('"')
-                    ? v.slice(1, -1).replace(/""/g, '"')
-                    : v
-                );
+            if (data.length < 5) return;
 
-            if (data.length !== 5) return;
-
-            const [id, name, address, phone, studentClass] = data;
+            const id = data[0].trim().replace(/^"|"$/g, "");
+            const name = data[1].trim().replace(/^"|"$/g, "");
+            const address = data[2].trim().replace(/^"|"$/g, "");
+            const phone = data[3].trim().replace(/^"|"$/g, "");
+            const studentClass = data[4].trim().replace(/^"|"$/g, "");
 
             if (!id || !name) return;
 
-            if (students.some(s => String(s.id) === id)) return;
+            if (students.some(s => String(s.id) === id)) {
+                duplicate++;
+                return;
+            }
 
             students.push({
                 id,
@@ -401,9 +408,10 @@ function importStudents() {
         displayStudents();
         updateDashboard();
 
-        alert(count + " students imported successfully!");
-
-        fileInput.value = "";
+        alert(
+            count + " students imported!\n" +
+            duplicate + " duplicate students skipped."
+        );
     };
 
     reader.readAsText(file, "UTF-8");

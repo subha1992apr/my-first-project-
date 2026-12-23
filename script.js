@@ -38,7 +38,13 @@ function displayStudents() {
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
         deleteButton.onclick = () => deleteStudent(index);
+const viewButton = document.createElement("button");
 
+viewButton.textContent = "View Profile";
+
+viewButton.onclick = () => viewStudent(index);
+
+actionCell.appendChild(viewButton);
         actionCell.appendChild(editButton);
         actionCell.appendChild(deleteButton);
 

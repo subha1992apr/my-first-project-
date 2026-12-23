@@ -88,7 +88,23 @@
         const student = students.find(
             s => String(s.id) === String(studentId)
         );
+const profilePhoto = document.getElementById("profilePhoto");
 
+if (student && student.photo) {
+    const img = document.createElement("img");
+
+    img.src = student.photo;
+    img.width = 150;
+    img.height = 150;
+    img.style.borderRadius = "50%";
+    img.style.objectFit = "cover";
+    img.style.display = "block";
+    img.style.margin = "15px auto";
+
+    profilePhoto.appendChild(img);
+} else {
+    profilePhoto.textContent = "No Photo Available";
+}
         const profile = document.getElementById("profileDetails");
 
         if (student) {

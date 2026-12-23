@@ -515,6 +515,7 @@ function restoreData() {
     reader.readAsText(file);
 }
 function login() {
+alert("Login function is working!");
 
     const username =
         document.getElementById("username").value.trim();

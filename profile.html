@@ -146,15 +146,26 @@ function editProfile() {
     document.getElementById("editName").value = student.name;
     document.getElementById("editAddress").value = student.address;
     document.getElementById("editPhone").value = student.phone;
-document.getElementById("editDob").value = student.dob || "";
-
-document.getElementById("editEmail").value = student.email || "";
+    document.getElementById("editDob").value = student.dob || "";
+    document.getElementById("editEmail").value = student.email || "";
     document.getElementById("editClass").value = student.class;
 
+    const editPhotoPreview = document.getElementById("editPhotoPreview");
+    editPhotoPreview.innerHTML = "";
+
+    if (student.photo) {
+        const img = document.createElement("img");
+        img.src = student.photo;
+        img.width = 100;
+        img.height = 100;
+        img.style.borderRadius = "50%";
+        img.style.objectFit = "cover";
+
+        editPhotoPreview.appendChild(img);
+    }
+
     document.getElementById("profileDetails").style.display = "none";
-
     document.getElementById("editProfileForm").style.display = "block";
-
 }
 
 function saveProfileChanges() {

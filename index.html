@@ -36,6 +36,31 @@
 <button onclick="logout()">
     Logout
 </button>
+<h2>Change Admin Password</h2>
+
+<input
+    type="password"
+    id="currentPassword"
+    placeholder="Current Password"
+>
+
+<input
+    type="password"
+    id="newPassword"
+    placeholder="New Password"
+>
+
+<input
+    type="password"
+    id="confirmPassword"
+    placeholder="Confirm New Password"
+>
+
+<button onclick="changePassword()">
+    Change Password
+</button>
+
+<p id="passwordMessage"></p>
 <div class="form">
     <input id="sid" placeholder="Student ID">
     <input id="name" placeholder="Student Name">

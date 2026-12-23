@@ -15,22 +15,21 @@ function displayStudents() {
 
         const row = document.createElement("tr");
 
-        [
-            student.id,
-            student.name,
-            student.address,
-            student.phone,
-            student.dob,
-            student.email,
-            student.class
-        ].forEach(value => {
+ [
+    student.id,
+    student.name,
+    student.address,
+    student.phone,
+    student.dob || "",
+    student.email || "",
+    student.class
+].forEach(value => {
 
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
+    const cell = document.createElement("td");
+    cell.textContent = value || "";
+    row.appendChild(cell);
 
-        });
-
+});
         const actionCell = document.createElement("td");
 
         const editButton = document.createElement("button");

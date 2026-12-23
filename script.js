@@ -583,6 +583,8 @@ function changePassword() {
 
     adminPassword = newPass;
 
+localStorage.setItem("adminPassword", newPass);
+
     message.textContent = "Password changed successfully!";
 
     document.getElementById("currentPassword").value = "";

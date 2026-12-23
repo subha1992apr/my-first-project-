@@ -143,12 +143,6 @@ if (student && student.photo) {
         }
 function editProfile() {
 
-    window.location.href =
-        "index.html?edit=" +
-        encodeURIComponent(student.id);
-}
-function editProfile() {
-
     document.getElementById("editName").value = student.name;
     document.getElementById("editAddress").value = student.address;
     document.getElementById("editPhone").value = student.phone;

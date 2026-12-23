@@ -109,4 +109,13 @@ input[type="file"] {
     border: 1px solid #39e6a0;
     border-radius: 6px;
 }
+.password-section {
+    max-width: 500px;
+    margin: 60px auto 20px;
+    padding: 20px;
+    background: #202d40;
+    border: 1px solid #39e6a0;
+    border-radius: 10px;
+    text-align: center;
+}
 

@@ -530,3 +530,18 @@ function login() {
 
     }
 }
+function logout() {
+
+    document.getElementById("mainContent").style.display = "none";
+
+    document.getElementById("loginSection").style.display = "block";
+
+    document.getElementById("username").value = "";
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("loginMessage").textContent = "";
+
+    alert("Logged out successfully!");
+
+}

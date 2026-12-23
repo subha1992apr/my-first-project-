@@ -524,6 +524,8 @@ function login() {
 }
 function logout() {
 
+    sessionStorage.removeItem("adminLoggedIn");
+
     document.getElementById("mainContent").style.display = "none";
 
     document.getElementById("loginSection").style.display = "block";

@@ -56,15 +56,19 @@ actionCell.appendChild(viewButton);
 updateDashboard();
 }
 
+
 function addStudent() {
 
     const id = document.getElementById("sid").value.trim();
     const name = document.getElementById("name").value.trim();
     const address = document.getElementById("address").value.trim();
     const phone = document.getElementById("phone").value.trim();
-const dob = document.getElementById("dob").value;
-const email = document.getElementById("email").value;
+    const dob = document.getElementById("dob").value;
+    const email = document.getElementById("email").value.trim();
     const studentClass = document.getElementById("class").value.trim();
+
+    const photoInput = document.getElementById("photo");
+    const photoFile = photoInput.files[0];
 
     if (!id || !name) {
         alert("Student ID and Name required!");
@@ -76,44 +80,64 @@ const email = document.getElementById("email").value;
         return;
     }
 
-    students.push({
-    id,
-    name,
-    address,
-    phone,
-    class: studentClass,
-    dob: dob,
-    email: email
-});
-    saveStudents();
-    updateDashboard();
-    displayStudents();
+    function saveStudent(photo) {
 
-    document.querySelectorAll("input").forEach(input => {
-        input.value = "";
-    });
+        students.push({
+            id,
+            name,
+            address,
+            phone,
+            class: studentClass,
+            dob,
+            email,
+            photo
+        });
 
-    alert("Student Added!");
-}
+        try {
+            saveStudents();
+        } catch (error) {
+            students.pop();
+            alert("Storage full! Please use a smaller photo.");
+            return;
+        }
 
+        updateDashboard();
+        displayStudents();
 
-let editingIndex = -1;
+        document.querySelectorAll("input").forEach(input => {
+            input.value = "";
+        });
 
-function editStudent(index) {
+        alert("Student Added!");
+    }
 
-    editingIndex = index;
+    if (photoFile) {
 
-    const student = students[index];
+        if (!photoFile.type.startsWith("image/")) {
+            alert("Please select an image file!");
+            return;
+        }
 
-    document.getElementById("editId").value = student.id;
-    document.getElementById("editName").value = student.name;
-    document.getElementById("editAddress").value = student.address;
-    document.getElementById("editPhone").value = student.phone;
-    document.getElementById("editClass").value = student.class;
+        if (photoFile.size > 500 * 1024) {
+            alert("Please select a photo smaller than 500 KB.");
+            return;
+        }
 
-    document.getElementById("editForm").style.display = "block";
+        const reader = new FileReader();
 
-    window.scrollTo(0, 0);
+        reader.onload = function(event) {
+            saveStudent(event.target.result);
+        };
+
+        reader.onerror = function() {
+            alert("Photo could not be read!");
+        };
+
+        reader.readAsDataURL(photoFile);
+
+    } else {
+        saveStudent("");
+    }
 }
 
 function updateStudent() {

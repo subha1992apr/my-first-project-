@@ -21,7 +21,7 @@ function displayStudents() {
             student.address,
             student.phone,
             student.dob,
-            student.email
+            student.email,
             student.class
         ].forEach(value => {
 

@@ -37,31 +37,36 @@
     Logout
 </button>
 <div class="password-section">
-<h2>Change Admin Password</h2>
 
-<input
-    type="password"
-    id="currentPassword"
-    placeholder="Current Password"
->
+    <button onclick="togglePasswordForm()">
+        ⚙️ Admin Settings
+    </button>
 
-<input
-    type="password"
-    id="newPassword"
-    placeholder="New Password"
->
+    <div id="passwordForm" style="display:none;">
 
-<input
-    type="password"
-    id="confirmPassword"
-    placeholder="Confirm New Password"
->
+        <h2>Change Admin Password</h2>
 
-<button onclick="changePassword()">
-    Change Password
-</button>
+        <input type="password" id="currentPassword"
+        placeholder="Current Password">
 
-<p id="passwordMessage"></p>
+        <input type="password" id="newPassword"
+        placeholder="New Password">
+
+        <input type="password" id="confirmPassword"
+        placeholder="Confirm New Password">
+
+        <button onclick="changePassword()">
+            Change Password
+        </button>
+
+        <button onclick="togglePasswordForm()">
+            Close Settings
+        </button>
+
+        <p id="passwordMessage"></p>
+
+    </div>
+
 </div>
 <div class="form">
     <input id="sid" placeholder="Student ID">

@@ -548,3 +548,8 @@ function showDashboard() {
     updateDashboard();
 
 }
+if (sessionStorage.getItem("adminLoggedIn") === "true") {
+
+    showDashboard();
+
+}

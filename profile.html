@@ -131,6 +131,9 @@ function editProfile() {
     document.getElementById("editName").value = student.name;
     document.getElementById("editAddress").value = student.address;
     document.getElementById("editPhone").value = student.phone;
+document.getElementById("editDob").value = student.dob || "";
+
+document.getElementById("editEmail").value = student.email || "";
     document.getElementById("editClass").value = student.class;
 
     document.getElementById("profileDetails").style.display = "none";

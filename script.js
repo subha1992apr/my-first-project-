@@ -76,13 +76,14 @@ const email = document.getElementById("email").value;
     }
 
     students.push({
-        id,
-        name,
-        address,
-        phone,
-        class: studentClass
-    });
-
+    id,
+    name,
+    address,
+    phone,
+    class: studentClass,
+    dob: dob,
+    email: email
+});
     saveStudents();
     updateDashboard();
     displayStudents();

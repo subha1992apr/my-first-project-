@@ -20,6 +20,8 @@ function displayStudents() {
             student.name,
             student.address,
             student.phone,
+            student.dob,
+            student.email
             student.class
         ].forEach(value => {
 

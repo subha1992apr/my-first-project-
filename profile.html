@@ -36,6 +36,31 @@
     <div class="form" id="profileDetails">
         Loading Student Data...
     </div>
+<div id="editProfileForm" style="display:none;">
+
+    <h2>Edit Student Details</h2>
+
+    <input type="text" id="editName"
+           placeholder="Student Name">
+
+    <input type="text" id="editAddress"
+           placeholder="Address">
+
+    <input type="text" id="editPhone"
+           placeholder="Phone">
+
+    <input type="text" id="editClass"
+           placeholder="Class">
+
+    <button onclick="saveProfileChanges()">
+        Save Changes
+    </button>
+
+    <button onclick="cancelProfileEdit()">
+        Cancel
+    </button>
+
+</div>
     <button onclick="window.print()">
     Print Profile
 </button>

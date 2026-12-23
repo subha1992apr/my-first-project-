@@ -93,12 +93,14 @@
         if (student) {
 
             const details = [
-                ["Student ID", student.id],
-                ["Name", student.name],
-                ["Address", student.address],
-                ["Phone", student.phone],
-                ["Class", student.class]
-            ];
+    ["Student ID", student.id],
+    ["Name", student.name],
+    ["Address", student.address],
+    ["Phone", student.phone],
+    ["Date of Birth", student.dob || "Not Added"],
+    ["Email", student.email || "Not Added"],
+    ["Class", student.class]
+];
 
             profile.innerHTML = "";
 

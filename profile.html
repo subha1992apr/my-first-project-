@@ -147,6 +147,9 @@ function saveProfileChanges() {
     student.name = document.getElementById("editName").value.trim();
     student.address = document.getElementById("editAddress").value.trim();
     student.phone = document.getElementById("editPhone").value.trim();
+student.dob = document.getElementById("editDob").value;
+
+student.email = document.getElementById("editEmail").value.trim();
     student.class = document.getElementById("editClass").value.trim();
 
     if (!student.name) {

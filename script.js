@@ -555,3 +555,36 @@ if (sessionStorage.getItem("adminLoggedIn") === "true") {
     showDashboard();
 
 }
+let adminPassword = "12345";
+
+function changePassword() {
+
+    const current = document.getElementById("currentPassword").value;
+    const newPass = document.getElementById("newPassword").value;
+    const confirmPass = document.getElementById("confirmPassword").value;
+
+    const message = document.getElementById("passwordMessage");
+
+    if (current !== adminPassword) {
+        message.textContent = "Current password is incorrect!";
+        return;
+    }
+
+    if (newPass.length < 6) {
+        message.textContent = "Password must be at least 6 characters!";
+        return;
+    }
+
+    if (newPass !== confirmPass) {
+        message.textContent = "New passwords do not match!";
+        return;
+    }
+
+    adminPassword = newPass;
+
+    message.textContent = "Password changed successfully!";
+
+    document.getElementById("currentPassword").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+}

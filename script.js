@@ -597,3 +597,14 @@ localStorage.setItem("adminPassword", newPass);
     document.getElementById("newPassword").value = "";
     document.getElementById("confirmPassword").value = "";
 }
+function viewStudent(index) {
+
+    const student = students[index];
+
+    localStorage.setItem(
+        "currentStudentId",
+        student.id
+    );
+
+    window.location.href = "profile.html";
+}

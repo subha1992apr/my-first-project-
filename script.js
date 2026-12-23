@@ -504,29 +504,21 @@ function restoreData() {
 function login() {
 
     const username =
-        document.getElementById("username").value;
+        document.getElementById("username").value.trim();
 
     const password =
         document.getElementById("password").value;
 
-    const message =
-        document.getElementById("loginMessage");
-
     if (username === "admin" && password === "12345") {
 
-        document.getElementById("loginSection").style.display = "none";
+        sessionStorage.setItem("adminLoggedIn", "true");
 
-        document.getElementById("mainContent").style.display = "block";
-
-        message.textContent = "";
-
-        displayStudents();
-        updateDashboard();
+        showDashboard();
 
     } else {
 
-        message.textContent = "Invalid Username or Password!";
-        message.style.color = "red";
+        document.getElementById("loginMessage").textContent =
+            "Invalid Username or Password!";
 
     }
 }
@@ -543,5 +535,16 @@ function logout() {
     document.getElementById("loginMessage").textContent = "";
 
     alert("Logged out successfully!");
+
+}
+function showDashboard() {
+
+    document.getElementById("loginSection").style.display = "none";
+
+    document.getElementById("mainContent").style.display = "block";
+
+    displayStudents();
+
+    updateDashboard();
 
 }

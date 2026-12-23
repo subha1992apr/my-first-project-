@@ -61,6 +61,8 @@ function addStudent() {
     const name = document.getElementById("name").value.trim();
     const address = document.getElementById("address").value.trim();
     const phone = document.getElementById("phone").value.trim();
+const dob = document.getElementById("dob").value;
+const email = document.getElementById("email").value;
     const studentClass = document.getElementById("class").value.trim();
 
     if (!id || !name) {
@@ -142,6 +144,8 @@ function updateStudent() {
         name: name,
         address: address,
         phone: phone,
+        dob: dob,
+        email: email,
         class: studentClass
     };
 

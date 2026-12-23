@@ -509,7 +509,7 @@ function login() {
     const password =
         document.getElementById("password").value;
 
-    if (username === "admin" && password === "12345") {
+    if (username === "admin" && password === adminPassword) {
 
         sessionStorage.setItem("adminLoggedIn", "true");
 
@@ -555,7 +555,8 @@ if (sessionStorage.getItem("adminLoggedIn") === "true") {
     showDashboard();
 
 }
-let adminPassword = "12345";
+let adminPassword =
+    localStorage.getItem("adminPassword") || "12345";
 
 function changePassword() {
 

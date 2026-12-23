@@ -608,3 +608,20 @@ function viewStudent(index) {
 
     window.location.href = "profile.html";
 }
+const params = new URLSearchParams(window.location.search);
+
+const editId = params.get("edit");
+
+if (
+    editId &&
+    sessionStorage.getItem("adminLoggedIn") === "true"
+) {
+
+    const index = students.findIndex(
+        s => String(s.id) === editId
+    );
+
+    if (index !== -1) {
+        editStudent(index);
+    }
+}

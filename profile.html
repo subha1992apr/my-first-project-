@@ -120,7 +120,46 @@ function editProfile() {
         "index.html?edit=" +
         encodeURIComponent(student.id);
 }
+function editProfile() {
 
+    document.getElementById("editName").value = student.name;
+    document.getElementById("editAddress").value = student.address;
+    document.getElementById("editPhone").value = student.phone;
+    document.getElementById("editClass").value = student.class;
+
+    document.getElementById("profileDetails").style.display = "none";
+
+    document.getElementById("editProfileForm").style.display = "block";
+
+}
+
+function saveProfileChanges() {
+
+    student.name = document.getElementById("editName").value.trim();
+    student.address = document.getElementById("editAddress").value.trim();
+    student.phone = document.getElementById("editPhone").value.trim();
+    student.class = document.getElementById("editClass").value.trim();
+
+    if (!student.name) {
+        alert("Student name is required!");
+        return;
+    }
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    alert("Student Profile Updated!");
+
+    location.reload();
+
+}
+
+function cancelProfileEdit() {
+
+    document.getElementById("editProfileForm").style.display = "none";
+
+    document.getElementById("profileDetails").style.display = "block";
+
+}
         function goBack() {
             window.location.href = "index.html";
         }

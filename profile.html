@@ -89,6 +89,12 @@
         } else {
             profile.textContent = "Student not found!";
         }
+function editProfile() {
+
+    window.location.href =
+        "index.html?edit=" +
+        encodeURIComponent(student.id);
+}
 
         function goBack() {
             window.location.href = "index.html";

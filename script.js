@@ -14,6 +14,23 @@ function displayStudents() {
     students.forEach((student, index) => {
 
         const row = document.createElement("tr");
+const photoCell = document.createElement("td");
+
+if (student.photo) {
+    const img = document.createElement("img");
+
+    img.src = student.photo;
+    img.width = 50;
+    img.height = 50;
+    img.style.borderRadius = "50%";
+    img.style.objectFit = "cover";
+
+    photoCell.appendChild(img);
+} else {
+    photoCell.textContent = "No Photo";
+}
+
+row.appendChild(photoCell);
 
  [
     student.id,

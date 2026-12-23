@@ -625,3 +625,18 @@ if (
         editStudent(index);
     }
 }
+function togglePasswordForm() {
+
+    const form = document.getElementById("passwordForm");
+
+    if (form.style.display === "none") {
+
+        form.style.display = "block";
+
+    } else {
+
+        form.style.display = "none";
+
+    }
+
+}

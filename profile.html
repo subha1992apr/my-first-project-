@@ -185,7 +185,11 @@
             localStorage.getItem("students")
         ) || [];
 
-        const studentId = localStorage.getItem("currentStudentId");
+        const urlParams = new URLSearchParams(window.location.search);
+
+const studentId =
+    urlParams.get("student") ||
+    localStorage.getItem("currentStudentId");
 
         const student = students.find(
             s => String(s.id) === String(studentId)

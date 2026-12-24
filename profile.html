@@ -173,9 +173,8 @@ function saveProfileChanges() {
     student.name = document.getElementById("editName").value.trim();
     student.address = document.getElementById("editAddress").value.trim();
     student.phone = document.getElementById("editPhone").value.trim();
-student.dob = document.getElementById("editDob").value;
-
-student.email = document.getElementById("editEmail").value.trim();
+    student.dob = document.getElementById("editDob").value;
+    student.email = document.getElementById("editEmail").value.trim();
     student.class = document.getElementById("editClass").value.trim();
 
     if (!student.name) {
@@ -183,12 +182,46 @@ student.email = document.getElementById("editEmail").value.trim();
         return;
     }
 
-    localStorage.setItem("students", JSON.stringify(students));
+    const photoInput = document.getElementById("editPhoto");
+    const photoFile = photoInput.files[0];
 
-    alert("Student Profile Updated!");
+    function finishUpdate() {
 
-    location.reload();
+        localStorage.setItem("students", JSON.stringify(students));
 
+        alert("Student Profile Updated!");
+
+        location.reload();
+    }
+
+    if (photoFile) {
+
+        if (!photoFile.type.startsWith("image/")) {
+            alert("Please select an image file!");
+            return;
+        }
+
+        if (photoFile.size > 500 * 1024) {
+            alert("Please select a photo smaller than 500 KB.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+            student.photo = event.target.result;
+            finishUpdate();
+        };
+
+        reader.onerror = function() {
+            alert("Photo could not be read!");
+        };
+
+        reader.readAsDataURL(photoFile);
+
+    } else {
+        finishUpdate();
+    }
 }
 
 function cancelProfileEdit() {

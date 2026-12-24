@@ -11,20 +11,51 @@
 <style>
 @media print {
 
-    button {
-        display: none;
-    }
-
     body {
-        background: white;
+        background: white !important;
+        color: black !important;
+        font-family: Arial, sans-serif;
+    }
+
+    h1 {
+        text-align: center;
         color: black;
     }
 
-    .form {
+    #profilePhoto {
+        text-align: center;
+        margin: 20px;
+    }
+
+    #profilePhoto img {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid black;
+    }
+
+    #profileDetails {
+        background: white !important;
+        color: black !important;
+        max-width: 100%;
         border: 1px solid black;
-        color: black;
     }
 
+    #profileDetails p {
+        border-bottom: 1px solid #ccc;
+        padding: 10px;
+    }
+
+    #editProfileForm,
+    button {
+        display: none !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 20mm;
+    }
 }
 #profilePhoto {
     text-align: center;

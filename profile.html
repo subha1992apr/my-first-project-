@@ -188,6 +188,21 @@ function saveProfileChanges() {
     const photoInput = document.getElementById("editPhoto");
     const photoFile = photoInput.files[0];
 
+function removeStudentPhoto() {
+
+    if (!confirm("Are you sure you want to remove this photo?")) {
+        return;
+    }
+
+    student.photo = "";
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    alert("Student Photo Removed!");
+
+    location.reload();
+}
+
     function finishUpdate() {
 
         localStorage.setItem("students", JSON.stringify(students));

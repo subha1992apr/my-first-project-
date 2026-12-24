@@ -190,6 +190,20 @@
         const student = students.find(
             s => String(s.id) === String(studentId)
         );
+const qrBox = document.getElementById("qrCode");
+
+if (student) {
+    const profileURL =
+        window.location.origin +
+        window.location.pathname +
+        "?student=" + encodeURIComponent(student.id);
+
+    new QRCode(qrBox, {
+        text: profileURL,
+        width: 150,
+        height: 150
+    });
+}
 const profilePhoto = document.getElementById("profilePhoto");
 
 if (student && student.photo) {

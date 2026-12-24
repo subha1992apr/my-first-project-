@@ -188,8 +188,12 @@ function saveProfileChanges() {
 
     const photoInput = document.getElementById("editPhoto");
     const photoFile = photoInput.files[0];
-
 function removeStudentPhoto() {
+
+    if (!student) {
+        alert("Student not found!");
+        return;
+    }
 
     if (!confirm("Are you sure you want to remove this photo?")) {
         return;
@@ -203,6 +207,7 @@ function removeStudentPhoto() {
 
     location.reload();
 }
+
 
     function finishUpdate() {
 
@@ -253,9 +258,6 @@ function cancelProfileEdit() {
         function goBack() {
             window.location.href = "index.html";
         }
-function removeStudentPhoto() {
-    alert("Remove Photo Button Working!");
-}
     </script>
 
 </body>

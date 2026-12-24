@@ -228,7 +228,25 @@ function saveProfileChanges() {
         finishUpdate();
     }
 }
+function removeStudentPhoto() {
 
+    if (!student) {
+        alert("Student not found!");
+        return;
+    }
+
+    if (!confirm("Are you sure you want to remove this photo?")) {
+        return;
+    }
+
+    student.photo = "";
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    alert("Student Photo Removed!");
+
+    location.reload();
+}
 function cancelProfileEdit() {
 
     document.getElementById("editProfileForm").style.display = "none";

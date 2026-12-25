@@ -240,7 +240,7 @@ window.firebaseAdminLogin = async function(email, password) {
 };
 
 // 2. Load Students from Firestore
-async function loadStudentsFromFirebase() {
+window.loadStudentsFromFirebase = async function() {
     try {
         const querySnapshot = await getDocs(
             collection(db, "students")

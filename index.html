@@ -223,7 +223,7 @@ const firebaseConfig = {
    console.log("Firebase Connected!");
 
 // 1. Firebase Admin Login
-async function firebaseAdminLogin(email, password) {
+window.firebaseAdminLogin = async function(email, password) {
     try {
         const userCredential = await signInWithEmailAndPassword(
             auth,
@@ -231,15 +231,13 @@ async function firebaseAdminLogin(email, password) {
             password
         );
 
-        console.log("Admin Login Successful!");
         return true;
 
     } catch (error) {
-        console.error("Login Error:", error.message);
-        alert("Login Failed: " + error.message);
+        console.error("Firebase Login Error:", error);
         return false;
     }
-}
+};
 
 // 2. Load Students from Firestore
 async function loadStudentsFromFirebase() {

@@ -606,8 +606,6 @@ function showDashboard() {
 
     displayStudents();
 
-    updateDashboard();
-
 }
 if (sessionStorage.getItem("adminLoggedIn") === "true") {
 

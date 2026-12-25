@@ -74,7 +74,7 @@ updateDashboard();
 }
 
 
-function addStudent() {
+async function addStudent() {
 
     const id = document.getElementById("sid").value.trim();
     const name = document.getElementById("name").value.trim();

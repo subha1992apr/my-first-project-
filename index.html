@@ -217,6 +217,18 @@ const firebaseConfig = {
 
     console.log("Firebase Connected!");
 
+async function loadStudentsFromFirebase() {
+
+    const querySnapshot = await getDocs(collection(db, "students"));
+
+    querySnapshot.forEach((doc) => {
+        console.log(doc.id, doc.data());
+    });
+
+}
+
+loadStudentsFromFirebase();
+
     document.body.insertAdjacentHTML(
         "beforeend",
         "<p>Firebase Connected!</p>"

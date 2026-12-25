@@ -74,6 +74,7 @@ updateDashboard();
 }
 
 
+
 async function addStudent() {
 
     const id = document.getElementById("sid").value.trim();
@@ -92,40 +93,52 @@ async function addStudent() {
         return;
     }
 
-    if (students.some(student => student.id === id)) {
+    const duplicateInLocal = students.some(
+        student => student.id === id
+    );
+
+    const duplicateInFirebase = (window.firebaseStudents || []).some(
+        student => student.id === id
+    );
+
+    if (duplicateInLocal || duplicateInFirebase) {
         alert("Student ID already exists!");
         return;
     }
 
-    function saveStudent(photo) {
+    async function saveStudent(photo) {
 
-        students.push({
-            id,
+        const studentData = {
+            studentId: id,
             name,
             address,
             phone,
             class: studentClass,
             dob,
-            email,
-            photo
-        });
+            email
+        };
 
-        try {
-            saveStudents();
-        } catch (error) {
-            students.pop();
-            alert("Storage full! Please use a smaller photo.");
+        if (!window.saveStudentToFirebase) {
+            alert("Firebase Save Function not found!");
             return;
         }
 
-        updateDashboard();
-        displayStudents();
+        const saved = await window.saveStudentToFirebase(studentData);
+
+        if (!saved) {
+            alert("Firebase Save Failed!");
+            return;
+        }
+
+        alert("Student Saved to Firebase!");
+
+        if (window.loadStudentsFromFirebase) {
+            await window.loadStudentsFromFirebase();
+        }
 
         document.querySelectorAll("input").forEach(input => {
             input.value = "";
         });
-
-        alert("Student Added!");
     }
 
     if (photoFile) {

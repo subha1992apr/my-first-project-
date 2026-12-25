@@ -282,10 +282,6 @@ if (typeof window.displayStudents === "function") {
     } catch (error) {
         console.error("Firestore Error:", error.message);
 
-        document.body.insertAdjacentHTML(
-            "beforeend",
-            "<p>Firestore Error: " + error.message + "</p>"
-        );
     }
 };
 

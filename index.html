@@ -267,6 +267,7 @@ querySnapshot.forEach((doc) => {
 
 console.log("Firebase Students:", firebaseStudents);
 window.firebaseStudents = firebaseStudents;
+console.log("Firebase Students for Table:", window.firebaseStudents);
 
 if (typeof window.displayStudents === "function") {
     window.displayStudents(firebaseStudents);

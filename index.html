@@ -220,9 +220,9 @@ const firebaseConfig = {
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    console.log("Firebase Connected!");
+   console.log("Firebase Connected!");
 
-async function loadStudentsFromFirebase() {
+// 1. Firebase Admin Login
 async function firebaseAdminLogin(email, password) {
     try {
         const userCredential = await signInWithEmailAndPassword(
@@ -232,34 +232,47 @@ async function firebaseAdminLogin(email, password) {
         );
 
         console.log("Admin Login Successful!");
-
         return true;
 
     } catch (error) {
         console.error("Login Error:", error.message);
         alert("Login Failed: " + error.message);
-
         return false;
     }
 }
-    const querySnapshot = await getDocs(collection(db, "students"));
 
-    querySnapshot.forEach((doc) => {
-        console.log(doc.id, doc.data());
-    });
-document.body.insertAdjacentHTML(
-    "beforeend",
-    "<p>Student Data Loaded: " + querySnapshot.size + "</p>"
-);
+// 2. Load Students from Firestore
+async function loadStudentsFromFirebase() {
+    try {
+        const querySnapshot = await getDocs(
+            collection(db, "students")
+        );
 
+        querySnapshot.forEach((doc) => {
+            console.log(doc.id, doc.data());
+        });
+
+        document.body.insertAdjacentHTML(
+            "beforeend",
+            "<p>Student Data Loaded: " + querySnapshot.size + "</p>"
+        );
+
+    } catch (error) {
+        console.error("Firestore Error:", error.message);
+
+        document.body.insertAdjacentHTML(
+            "beforeend",
+            "<p>Firestore Error: " + error.message + "</p>"
+        );
+    }
 }
 
 loadStudentsFromFirebase();
 
-    document.body.insertAdjacentHTML(
-        "beforeend",
-        "<p>Firebase Connected!</p>"
-    );
+document.body.insertAdjacentHTML(
+    "beforeend",
+    "<p>Firebase Connected!</p>"
+);
 </script>
 </body>
 </html>

@@ -295,10 +295,6 @@ if (typeof window.displayStudents === "function") {
     window.displayStudents(firebaseStudents);
 }
 
-        document.body.insertAdjacentHTML(
-            "beforeend",
-            "<p>Student Data Loaded: " + querySnapshot.size + "</p>"
-        );
 
     } catch (error) {
         console.error("Firestore Error:", error.message);

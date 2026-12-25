@@ -266,6 +266,11 @@ querySnapshot.forEach((doc) => {
 });
 
 console.log("Firebase Students:", firebaseStudents);
+window.firebaseStudents = firebaseStudents;
+
+if (typeof window.displayStudents === "function") {
+    window.displayStudents(firebaseStudents);
+}
 
         document.body.insertAdjacentHTML(
             "beforeend",

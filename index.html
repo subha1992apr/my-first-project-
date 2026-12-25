@@ -224,6 +224,10 @@ async function loadStudentsFromFirebase() {
     querySnapshot.forEach((doc) => {
         console.log(doc.id, doc.data());
     });
+document.body.insertAdjacentHTML(
+    "beforeend",
+    "<p>Student Data Loaded: " + querySnapshot.size + "</p>"
+);
 
 }
 

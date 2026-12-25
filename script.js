@@ -11,7 +11,7 @@ function displayStudents(studentList = students) {
     const table = document.getElementById("studentList");
     table.innerHTML = "";
 
-    students.forEach((student, index) => {
+   studentList.forEach((student, index) => {
 
         const row = document.createElement("tr");
 const photoCell = document.createElement("td");

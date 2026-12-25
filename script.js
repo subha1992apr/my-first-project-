@@ -554,25 +554,30 @@ function restoreData() {
 
     reader.readAsText(file);
 }
-function login() {
-alert("Login function is working!");
+async function login() {
 
-    const username =
+    const email =
         document.getElementById("username").value.trim();
 
     const password =
         document.getElementById("password").value;
 
-    if (username === "admin" && password === adminPassword) {
+    const success = await window.firebaseAdminLogin(email, password);
+
+    if (success) {
 
         sessionStorage.setItem("adminLoggedIn", "true");
 
         showDashboard();
 
+        if (window.loadStudentsFromFirebase) {
+            await window.loadStudentsFromFirebase();
+        }
+
     } else {
 
         document.getElementById("loginMessage").textContent =
-            "Invalid Username or Password!";
+            "Invalid Email or Password!";
 
     }
 }

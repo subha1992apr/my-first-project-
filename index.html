@@ -246,9 +246,26 @@ window.loadStudentsFromFirebase = async function() {
             collection(db, "students")
         );
 
-        querySnapshot.forEach((doc) => {
-            console.log(doc.id, doc.data());
-        });
+       const firebaseStudents = [];
+
+querySnapshot.forEach((doc) => {
+
+    const student = doc.data();
+
+    firebaseStudents.push({
+        id: student.studentId || doc.id,
+        name: student.name || "",
+        class: student.class || "",
+        address: student.address || "",
+        phone: student.phone || "",
+        dob: student.dob || "",
+        email: student.email || "",
+        photo: student.photo || ""
+    });
+
+});
+
+console.log("Firebase Students:", firebaseStudents);
 
         document.body.insertAdjacentHTML(
             "beforeend",

@@ -221,6 +221,26 @@ const firebaseConfig = {
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+// Save Student to Firestore
+window.saveStudentToFirebase = async function(student) {
+
+    try {
+
+        await addDoc(collection(db, "students"), student);
+
+        console.log("Student Saved to Firebase!");
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Firebase Save Error:", error);
+
+        alert("Student Save Failed: " + error.message);
+
+        return false;
+    }
+};
 
    console.log("Firebase Connected!");
 

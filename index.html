@@ -223,7 +223,25 @@ const firebaseConfig = {
     console.log("Firebase Connected!");
 
 async function loadStudentsFromFirebase() {
+async function firebaseAdminLogin(email, password) {
+    try {
+        const userCredential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
 
+        console.log("Admin Login Successful!");
+
+        return true;
+
+    } catch (error) {
+        console.error("Login Error:", error.message);
+        alert("Login Failed: " + error.message);
+
+        return false;
+    }
+}
     const querySnapshot = await getDocs(collection(db, "students"));
 
     querySnapshot.forEach((doc) => {

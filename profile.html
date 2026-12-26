@@ -440,10 +440,7 @@ document.getElementById("saveProfileBtn").onclick = function() {
     }
 
 };
-alert(
-    "Firebase Function Status: " +
-    typeof window.updateStudentInFirebase
-);
+
     </script>
 <script type="module">
 
@@ -462,6 +459,14 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const authReady = new Promise(resolve => {
+
+    const unsubscribe = onAuthStateChanged(auth, user => {
+        unsubscribe();
+        resolve(user);
+    });
+
+});
 
 import {
     getAuth,

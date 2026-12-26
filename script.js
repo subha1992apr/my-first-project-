@@ -71,7 +71,7 @@ actionCell.appendChild(viewButton);
 
     });
 updateDashboard();
-}
+};
 
 
 

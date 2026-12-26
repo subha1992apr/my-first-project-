@@ -308,7 +308,10 @@ function editProfile() {
 
 async function saveProfileChanges() {
 
-alert("Save Function Called!");
+if (!student) {
+    alert("Student Record Not Found!");
+    return;
+}
     student.name = document.getElementById("editName").value.trim();
     student.address = document.getElementById("editAddress").value.trim();
     student.phone = document.getElementById("editPhone").value.trim();

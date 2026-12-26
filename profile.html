@@ -386,9 +386,10 @@ alert("Finish Update Started!");
 
         reader.readAsDataURL(photoFile);
 
-    } else {
-        finishUpdate();
-    }
+   } else {
+    alert("No Photo Selected - Starting Update!");
+    finishUpdate();
+}
 }
 
 function removeStudentPhoto() {

@@ -297,7 +297,8 @@ querySnapshot.forEach((doc) => {
     const student = doc.data();
 
     firebaseStudents.push({
-        id: student.studentId || doc.id,
+    documentId: doc.id,
+    id: student.studentId || doc.id,
         name: student.name || "",
         class: student.class || "",
         address: student.address || "",

@@ -345,6 +345,7 @@ alert("Finish Update Started!");
             email: student.email,
             class: student.class
         };
+alert("Calling Firebase Update...");
 
         const updated = await window.updateStudentInFirebase(
             student.documentId,

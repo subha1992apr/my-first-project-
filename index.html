@@ -249,7 +249,11 @@ window.updateStudentInFirebase = async function(documentId, updatedData) {
 
         const studentRef = doc(db, "students", documentId);
 
-        await updateDoc(studentRef, updatedData);
+        alert("Firebase: Update Started");
+
+await updateDoc(studentRef, updatedData);
+
+alert("Firebase: Update Completed");
 
         console.log("Student Updated in Firebase!");
 

@@ -624,6 +624,10 @@ if (sessionStorage.getItem("adminLoggedIn") === "true") {
 
     showDashboard();
 
+    if (window.loadStudentsFromFirebase) {
+        window.loadStudentsFromFirebase();
+    }
+
 }
 let adminPassword =
     localStorage.getItem("adminPassword") || "12345";

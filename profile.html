@@ -305,7 +305,8 @@ function editProfile() {
     document.getElementById("editProfileForm").style.display = "block";
 }
 
-function saveProfileChanges() {
+
+async function saveProfileChanges() {
 
     student.name = document.getElementById("editName").value.trim();
     student.address = document.getElementById("editAddress").value.trim();
@@ -322,12 +323,33 @@ function saveProfileChanges() {
     const photoInput = document.getElementById("editPhoto");
     const photoFile = photoInput.files[0];
 
+    async function finishUpdate() {
 
-    function finishUpdate() {
+        if (!student.documentId) {
+            alert("Firebase Document ID not found!");
+            return;
+        }
 
-        localStorage.setItem("students", JSON.stringify(students));
+        const updatedData = {
+            name: student.name,
+            address: student.address,
+            phone: student.phone,
+            dob: student.dob,
+            email: student.email,
+            class: student.class
+        };
 
-        alert("Student Profile Updated!");
+        const updated = await window.updateStudentInFirebase(
+            student.documentId,
+            updatedData
+        );
+
+        if (!updated) {
+            alert("Firebase Update Failed!");
+            return;
+        }
+
+        alert("Student Profile Updated in Firebase!");
 
         location.reload();
     }
@@ -361,6 +383,7 @@ function saveProfileChanges() {
         finishUpdate();
     }
 }
+
 function removeStudentPhoto() {
 
     if (!student) {

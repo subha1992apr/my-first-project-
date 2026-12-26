@@ -376,9 +376,10 @@ alert("Finish Update Started!");
         const reader = new FileReader();
 
         reader.onload = function(event) {
-            student.photo = event.target.result;
-            finishUpdate();
-        };
+    student.photo = event.target.result;
+    alert("Photo Loaded - Starting Update!");
+    finishUpdate();
+};
 
         reader.onerror = function() {
             alert("Photo could not be read!");

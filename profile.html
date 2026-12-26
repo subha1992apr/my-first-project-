@@ -330,7 +330,6 @@ alert("Document ID: " + student.documentId);
 
     async function finishUpdate() {
 
-alert("Finish Update Started!");
 
         if (!student.documentId) {
             alert("Firebase Document ID not found!");
@@ -345,17 +344,11 @@ alert("Finish Update Started!");
             email: student.email,
             class: student.class
         };
-alert("Calling Firebase Update...");
-alert(
-    "Firebase Function: " +
-    typeof window.updateStudentInFirebase
-);
 
         const updated = await window.updateStudentInFirebase(
             student.documentId,
             updatedData
         );
-alert("Firebase Response: " + updated);
 
         if (!updated) {
             alert("Firebase Update Failed!");
@@ -367,7 +360,6 @@ alert("Firebase Response: " + updated);
     JSON.stringify(students)
 );
 
-alert("Student Profile Updated in Firebase!");
 
 location.reload();
     }
@@ -438,7 +430,6 @@ function cancelProfileEdit() {
 window.saveProfileChanges = saveProfileChanges;
 document.getElementById("saveProfileBtn").onclick = function() {
 
-    alert("Save Button Clicked!");
 
     if (typeof window.saveProfileChanges === "function") {
         window.saveProfileChanges();

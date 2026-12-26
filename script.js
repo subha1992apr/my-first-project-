@@ -6,7 +6,7 @@ function saveStudents() {
     localStorage.setItem("students", JSON.stringify(students));
 }
 
-function displayStudents(studentList = students) {
+window.displayStudents = function(studentList = students) {
 
     const table = document.getElementById("studentList");
     table.innerHTML = "";

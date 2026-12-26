@@ -467,6 +467,30 @@ const authReady = new Promise(resolve => {
     });
 
 });
+window.updateStudentInFirebase = async function(documentId, updatedData) {
+
+    try {
+
+        const user = await authReady;
+
+        if (!user) {
+            alert("Admin Login Required!");
+            return false;
+        }
+
+        const studentRef = doc(db, "students", documentId);
+
+        await updateDoc(studentRef, updatedData);
+
+        return true;
+
+    } catch (error) {
+
+        alert("Firebase Update Error: " + error.message);
+
+        return false;
+    }
+};
 
 import {
     getAuth,

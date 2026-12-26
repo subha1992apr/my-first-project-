@@ -416,10 +416,16 @@ function cancelProfileEdit() {
 }
 window.saveProfileChanges = saveProfileChanges;
 document.getElementById("saveProfileBtn").onclick = function() {
-    alert("Save Button Clicked!");
-    saveProfileChanges();
-};
 
+    alert("Save Button Clicked!");
+
+    if (typeof window.saveProfileChanges === "function") {
+        window.saveProfileChanges();
+    } else {
+        alert("Save Function Not Found!");
+    }
+
+};
     </script>
 
 </body>

@@ -242,7 +242,28 @@ window.saveStudentToFirebase = async function(student) {
         return false;
     }
 };
+// Update Student in Firestore
+window.updateStudentInFirebase = async function(documentId, updatedData) {
 
+    try {
+
+        const studentRef = doc(db, "students", documentId);
+
+        await updateDoc(studentRef, updatedData);
+
+        console.log("Student Updated in Firebase!");
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Firebase Update Error:", error);
+
+        alert("Firebase Update Failed: " + error.message);
+
+        return false;
+    }
+};
    console.log("Firebase Connected!");
 
 // 1. Firebase Admin Login

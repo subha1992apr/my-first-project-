@@ -611,23 +611,20 @@ function logout() {
     alert("Logged out successfully!");
 
 }
-function showDashboard() {
+async function showDashboard() {
 
     document.getElementById("loginSection").style.display = "none";
 
     document.getElementById("mainContent").style.display = "block";
 
-    displayStudents();
-
-}
-if (sessionStorage.getItem("adminLoggedIn") === "true") {
-
-    showDashboard();
-
     if (window.loadStudentsFromFirebase) {
-        window.loadStudentsFromFirebase();
+        await window.loadStudentsFromFirebase();
     }
 
+}
+
+if (sessionStorage.getItem("adminLoggedIn") === "true") {
+    showDashboard();
 }
 let adminPassword =
     localStorage.getItem("adminPassword") || "12345";

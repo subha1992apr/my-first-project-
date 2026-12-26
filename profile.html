@@ -413,6 +413,13 @@ function cancelProfileEdit() {
     window.location.href = "index.html?reloadFirebase=true";
 }
 window.saveProfileChanges = saveProfileChanges;
+document.getElementById("saveProfileBtn").addEventListener("click", function() {
+
+    alert("Button Click Working!");
+
+    saveProfileChanges();
+
+});
 
     </script>
 

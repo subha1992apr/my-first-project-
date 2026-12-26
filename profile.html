@@ -416,6 +416,8 @@ function removeStudentPhoto() {
     }
 
     student.photo = "";
+alert("Updated Name: " + student.name);
+alert("Student ID: " + student.id);
 
     localStorage.setItem("students", JSON.stringify(students));
 

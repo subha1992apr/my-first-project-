@@ -346,6 +346,10 @@ alert("Finish Update Started!");
             class: student.class
         };
 alert("Calling Firebase Update...");
+alert(
+    "Firebase Function: " +
+    typeof window.updateStudentInFirebase
+);
 
         const updated = await window.updateStudentInFirebase(
             student.documentId,

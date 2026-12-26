@@ -445,6 +445,17 @@ alert(
     typeof window.updateStudentInFirebase
 );
     </script>
+<script type="module">
 
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+
+import { getAuth }
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+import { getFirestore, doc, updateDoc }
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+</script>
 </body>
 </html>

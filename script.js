@@ -584,11 +584,7 @@ async function login() {
 
         sessionStorage.setItem("adminLoggedIn", "true");
 
-        showDashboard();
-
-        if (window.loadStudentsFromFirebase) {
-            await window.loadStudentsFromFirebase();
-        }
+       await showDashboard();
 
     } else {
 

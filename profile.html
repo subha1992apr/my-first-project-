@@ -362,9 +362,14 @@ alert("Firebase Response: " + updated);
             return;
         }
 
-        alert("Student Profile Updated in Firebase!");
+        localStorage.setItem(
+    "students",
+    JSON.stringify(students)
+);
 
-        location.reload();
+alert("Student Profile Updated in Firebase!");
+
+location.reload();
     }
 
     if (photoFile) {

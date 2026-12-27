@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Batch Management</h2>
+
+    <div class="container">
+
+        <h3>Create New Batch</h3>
+
+        <input
+            type="text"
+            id="batchName"
+            placeholder="Enter Batch Name"
+        >
+
+        <input
+            type="text"
+            id="batchSubject"
+            placeholder="Enter Subject"
+        >
+
+        <select id="batchClass">
+            <option value="">Select Class</option>
+            <option value="XI">Class XI</option>
+            <option value="XII">Class XII</option>
+        </select>
+
+        <button onclick="addBatch()">
+            Add Batch
+        </button>
+
+    </div>
+
+    <h3>Batch List</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Batch Name</th>
+                <th>Subject</th>
+                <th>Class</th>
+            </tr>
+        </thead>
+
+        <tbody id="batchList"></tbody>
+    </table>
+
+    <script src="batch.js"></script>
+
+</body>
+</html>

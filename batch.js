@@ -71,6 +71,16 @@ function displayBatches() {
 
         const actionCell = document.createElement("td");
 
+const editButton = document.createElement("button");
+
+editButton.textContent = "Edit";
+
+editButton.onclick = function() {
+    editBatch(index);
+};
+
+actionCell.appendChild(editButton);
+
         const deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";

@@ -48,13 +48,14 @@ function addBatch() {
     alert("Batch Added Successfully!");
 }
 
+
 function displayBatches() {
 
     const table = document.getElementById("batchList");
 
     table.innerHTML = "";
 
-    batches.forEach(batch => {
+    batches.forEach((batch, index) => {
 
         const row = document.createElement("tr");
 
@@ -68,9 +69,45 @@ function displayBatches() {
 
         });
 
+        const actionCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = function() {
+            deleteBatch(index);
+        };
+
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
+
         table.appendChild(row);
 
     });
 }
 
-displayBatches();
+function deleteBatch(index) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this batch?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    batches.splice(index, 1);
+
+    localStorage.setItem(
+        "batches",
+        JSON.stringify(batches)
+    );
+
+    displayBatches();
+
+    alert("Batch Deleted Successfully!");
+
+}
+

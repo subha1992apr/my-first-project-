@@ -122,50 +122,24 @@ function deleteBatch(index) {
 }
 displayBatches();
 
+let editingBatchIndex = -1;
+
 function editBatch(index) {
 
     const batch = batches[index];
 
-    const newName = prompt(
-        "Enter Batch Name:",
-        batch.name
-    );
+    document.getElementById("batchName").value =
+        batch.name;
 
-    if (newName === null) return;
+    document.getElementById("batchSubject").value =
+        batch.subject;
 
-    const newSubject = prompt(
-        "Enter Subject:",
-        batch.subject
-    );
+    document.getElementById("batchClass").value =
+        batch.class;
 
-    if (newSubject === null) return;
+    editingBatchIndex = index;
 
-    const newClass = prompt(
-        "Enter Class (XI/XII):",
-        batch.class
-    );
-
-    if (newClass === null) return;
-
-    if (
-        !newName.trim() ||
-        !newSubject.trim() ||
-        !["XI", "XII"].includes(newClass.trim().toUpperCase())
-    ) {
-        alert("Please enter valid details!");
-        return;
-    }
-
-    batch.name = newName.trim();
-    batch.subject = newSubject.trim();
-    batch.class = newClass.trim().toUpperCase();
-
-    localStorage.setItem(
-        "batches",
-        JSON.stringify(batches)
-    );
-
-    displayBatches();
-
-    alert("Batch Updated Successfully!");
+    document.querySelector(
+        'button[onclick="addBatch()"]'
+    ).textContent = "Update Batch";
 }

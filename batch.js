@@ -110,4 +110,5 @@ function deleteBatch(index) {
     alert("Batch Deleted Successfully!");
 
 }
+displayBatches();
 

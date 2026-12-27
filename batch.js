@@ -122,3 +122,50 @@ function deleteBatch(index) {
 }
 displayBatches();
 
+function editBatch(index) {
+
+    const batch = batches[index];
+
+    const newName = prompt(
+        "Enter Batch Name:",
+        batch.name
+    );
+
+    if (newName === null) return;
+
+    const newSubject = prompt(
+        "Enter Subject:",
+        batch.subject
+    );
+
+    if (newSubject === null) return;
+
+    const newClass = prompt(
+        "Enter Class (XI/XII):",
+        batch.class
+    );
+
+    if (newClass === null) return;
+
+    if (
+        !newName.trim() ||
+        !newSubject.trim() ||
+        !["XI", "XII"].includes(newClass.trim().toUpperCase())
+    ) {
+        alert("Please enter valid details!");
+        return;
+    }
+
+    batch.name = newName.trim();
+    batch.subject = newSubject.trim();
+    batch.class = newClass.trim().toUpperCase();
+
+    localStorage.setItem(
+        "batches",
+        JSON.stringify(batches)
+    );
+
+    displayBatches();
+
+    alert("Batch Updated Successfully!");
+}

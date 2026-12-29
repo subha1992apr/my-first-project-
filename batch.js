@@ -3,7 +3,7 @@ let batches = JSON.parse(
     localStorage.getItem("batches")
 ) || [];
 
-function addBatch() {
+async function addBatch() {
 
     const name = document.getElementById("batchName").value.trim();
 
@@ -16,23 +16,42 @@ function addBatch() {
         return;
     }
 
-    const duplicate = batches.some(
-        batch => batch.name.toLowerCase() === name.toLowerCase()
-    );
+    if (editingBatchIndex !== -1) {
 
-    if (duplicate) {
-        alert("Batch already exists!");
-        return;
+        const duplicate = batches.some((batch, index) =>
+            index !== editingBatchIndex &&
+            batch.name.toLowerCase() === name.toLowerCase()
+        );
+
+        if (duplicate) {
+            alert("Batch already exists!");
+            return;
+        }
+
+        batches[editingBatchIndex].name = name;
+        batches[editingBatchIndex].subject = subject;
+        batches[editingBatchIndex].class = studentClass;
+
+        editingBatchIndex = -1;
+
+    } else {
+
+        const duplicate = batches.some(
+            batch => batch.name.toLowerCase() === name.toLowerCase()
+        );
+
+        if (duplicate) {
+            alert("Batch already exists!");
+            return;
+        }
+
+        batches.push({
+            id: Date.now().toString(),
+            name: name,
+            subject: subject,
+            class: studentClass
+        });
     }
-
-    const batch = {
-        id: Date.now().toString(),
-        name: name,
-        subject: subject,
-        class: studentClass
-    };
-
-    batches.push(batch);
 
     localStorage.setItem(
         "batches",
@@ -45,7 +64,9 @@ function addBatch() {
     document.getElementById("batchSubject").value = "";
     document.getElementById("batchClass").value = "";
 
-    alert("Batch Added Successfully!");
+    document.querySelector(
+        'button[onclick="addBatch()"]'
+    ).textContent = "Add Batch";
 }
 
 

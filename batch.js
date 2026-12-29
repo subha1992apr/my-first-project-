@@ -141,7 +141,7 @@ function deleteBatch(index) {
     alert("Batch Deleted Successfully!");
 
 }
-displayBatches();
+
 
 let editingBatchIndex = -1;
 

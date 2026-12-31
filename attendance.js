@@ -179,6 +179,3 @@ function saveAttendance() {
 
 // Start
 loadAttendanceBatches();
-alert(
-    "Total Batches: " + batches.length
-);

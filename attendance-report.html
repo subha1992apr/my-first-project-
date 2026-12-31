@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Report</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Attendance Report</h2>
+
+    <div class="container">
+
+        <h3>Select Batch</h3>
+
+        <select id="reportBatch">
+            <option value="">Select Batch</option>
+        </select>
+
+        <h3>Select Date</h3>
+
+        <input type="date" id="reportDate">
+
+        <button onclick="generateReport()">
+            Generate Report
+        </button>
+
+    </div>
+
+    <h3>Report Summary</h3>
+
+    <div id="reportSummary"></div>
+
+    <h3>Student Attendance</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="reportList"></tbody>
+    </table>
+
+    <script src="attendance-report.js"></script>
+
+</body>
+</html>

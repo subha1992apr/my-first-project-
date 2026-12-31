@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Batch Students</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Batch Wise Student List</h2>
+
+    <div class="container">
+
+        <h3>Select Batch</h3>
+
+        <select id="batchSelect">
+            <option value="">Select Batch</option>
+        </select>
+
+        <button onclick="showBatchStudents()">
+            Show Students
+        </button>
+
+    </div>
+
+    <h3>Student List</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Class</th>
+            </tr>
+        </thead>
+
+        <tbody id="batchStudentList"></tbody>
+    </table>
+
+    <script src="batch-students.js"></script>
+
+</body>
+</html>

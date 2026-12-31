@@ -77,17 +77,29 @@ function saveFees() {
 
     if (existing) {
 
-        if (totalFees !== existing.totalFees) {
-            alert("Total Fees already exists. Keep the same Total Fees.");
-            return;
-        }
+    if (paidAmount > existing.totalFees + paidAmount) {
+        alert("Invalid Payment Amount!");
+        return;
+    }
 
-        existing.paidAmount += paidAmount;
+    existing.totalFees = totalFees;
+if (existing.paidAmount + paidAmount > totalFees) {
+    alert("Paid Amount cannot exceed Total Fees!");
+    return;
+}
 
-        existing.payments.push({
-            amount: paidAmount,
-            date: paymentDate
-        });
+    existing.paidAmount += paidAmount;
+
+    if (!existing.payments) {
+        existing.payments = [];
+    }
+
+    existing.payments.push({
+        amount: paidAmount,
+        date: paymentDate
+    });
+
+}
 
     } else {
 

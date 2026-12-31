@@ -59,6 +59,11 @@ function loadAttendanceStudents() {
         return;
     }
 
+    // Load Saved Attendance
+    const attendance = JSON.parse(
+        localStorage.getItem("attendance") || "[]"
+    );
+
     batchAssignments.forEach(item => {
 
         const student = students.find(
@@ -77,26 +82,22 @@ function loadAttendanceStudents() {
         const select = document.createElement("select");
 
         select.dataset.studentId = student.id;
-const attendance = JSON.parse(
-    localStorage.getItem("attendance") || "[]"
-);
-
-const savedRecord = attendance.find(item =>
-    item.studentId === String(student.id) &&
-    item.batchId === String(batchId) &&
-    item.date === date
-);
 
         select.innerHTML = `
             <option value="Present">Present</option>
             <option value="Absent">Absent</option>
         `;
-const attendance = JSON.parse(
-    localStorage.getItem("attendance") || "[]"
-);
-if (savedRecord) {
-    select.value = savedRecord.status;
-}
+
+        // Find Previous Attendance
+        const savedRecord = attendance.find(record =>
+            String(record.studentId) === String(student.id) &&
+            String(record.batchId) === String(batchId) &&
+            record.date === date
+        );
+
+        if (savedRecord) {
+            select.value = savedRecord.status;
+        }
 
         div.appendChild(label);
         div.appendChild(select);
@@ -144,20 +145,24 @@ function saveAttendance() {
     records.forEach(record => {
 
         const existing = attendance.find(item =>
-            item.studentId === record.studentId &&
-            item.batchId === batchId &&
+            String(item.studentId) === String(record.studentId) &&
+            String(item.batchId) === String(batchId) &&
             item.date === date
         );
 
         if (existing) {
+
             existing.status = record.status;
+
         } else {
+
             attendance.push({
                 studentId: record.studentId,
                 batchId: batchId,
                 date: date,
                 status: record.status
             });
+
         }
 
     });

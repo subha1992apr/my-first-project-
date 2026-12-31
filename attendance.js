@@ -77,11 +77,6 @@ function loadAttendanceStudents() {
         const select = document.createElement("select");
 
         select.dataset.studentId = student.id;
-
-        select.innerHTML = `
-            <option value="Present">Present</option>
-            <option value="Absent">Absent</option>
-        `;
 const attendance = JSON.parse(
     localStorage.getItem("attendance") || "[]"
 );
@@ -91,6 +86,17 @@ const savedRecord = attendance.find(item =>
     item.batchId === String(batchId) &&
     item.date === date
 );
+
+        select.innerHTML = `
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        `;
+const attendance = JSON.parse(
+    localStorage.getItem("attendance") || "[]"
+);
+if (savedRecord) {
+    select.value = savedRecord.status;
+}
 
         div.appendChild(label);
         div.appendChild(select);

@@ -164,3 +164,4 @@ function editBatch(index) {
         'button[onclick="addBatch()"]'
     ).textContent = "Update Batch";
 }
+displayBatches();

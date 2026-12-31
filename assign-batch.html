@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Batch Assignment</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Student Batch Assignment</h2>
+
+    <div class="container">
+
+        <h3>Assign Student to Batch</h3>
+
+        <select id="studentSelect">
+            <option value="">Select Student</option>
+        </select>
+
+        <select id="batchSelect">
+            <option value="">Select Batch</option>
+        </select>
+
+        <button onclick="assignStudent()">
+            Assign Batch
+        </button>
+
+    </div>
+
+    <h3>Assigned Students</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Batch Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="assignmentList"></tbody>
+    </table>
+
+    <script src="assign-batch.js"></script>
+
+</body>
+</html>

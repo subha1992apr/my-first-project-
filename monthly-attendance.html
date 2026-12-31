@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Attendance Report</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Monthly Attendance Report</h2>
+
+    <div class="container">
+
+        <h3>Select Batch</h3>
+
+        <select id="monthlyBatch">
+            <option value="">Select Batch</option>
+        </select>
+
+        <h3>Select Month</h3>
+
+        <input type="month" id="attendanceMonth">
+
+        <button onclick="generateMonthlyReport()">
+            Generate Report
+        </button>
+
+    </div>
+
+    <h3>Monthly Summary</h3>
+
+    <div id="monthlySummary"></div>
+
+    <h3>Student Monthly Attendance</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Present Days</th>
+                <th>Absent Days</th>
+                <th>Percentage</th>
+            </tr>
+        </thead>
+
+        <tbody id="monthlyReportList"></tbody>
+    </table>
+
+    <script src="monthly-attendance.js"></script>
+
+</body>
+</html>

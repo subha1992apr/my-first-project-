@@ -1,7 +1,8 @@
-
 let batches = JSON.parse(
-    localStorage.getItem("batches")
-) || [];
+    localStorage.getItem("batches") || "[]"
+);
+
+let editingBatchIndex = -1;
 
 async function addBatch() {
 

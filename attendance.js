@@ -82,6 +82,15 @@ function loadAttendanceStudents() {
             <option value="Present">Present</option>
             <option value="Absent">Absent</option>
         `;
+const attendance = JSON.parse(
+    localStorage.getItem("attendance") || "[]"
+);
+
+const savedRecord = attendance.find(item =>
+    item.studentId === String(student.id) &&
+    item.batchId === String(batchId) &&
+    item.date === date
+);
 
         div.appendChild(label);
         div.appendChild(select);

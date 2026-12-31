@@ -144,7 +144,6 @@ function deleteBatch(index) {
 }
 
 
-let editingBatchIndex = -1;
 
 function editBatch(index) {
 

@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fees Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Fees Management</h2>
+
+    <div class="container">
+
+        <h3>Student Fees Entry</h3>
+
+        <label>Select Student</label>
+        <select id="feesStudent">
+            <option value="">Select Student</option>
+        </select>
+
+        <label>Total Fees</label>
+        <input type="number" id="totalFees" placeholder="Enter Total Fees" min="0">
+
+        <label>Paid Amount</label>
+        <input type="number" id="paidAmount" placeholder="Enter Paid Amount" min="0">
+
+        <label>Payment Date</label>
+        <input type="date" id="paymentDate">
+
+        <button onclick="saveFees()">
+            Save Fees
+        </button>
+
+    </div>
+
+    <h3>Fees Summary</h3>
+
+    <div id="feesSummary"></div>
+
+    <h3>Student Fees Records</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Total Fees</th>
+                <th>Paid</th>
+                <th>Due</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="feesList"></tbody>
+    </table>
+
+    <script src="fees.js"></script>
+
+</body>
+</html>

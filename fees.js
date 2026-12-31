@@ -1,0 +1,208 @@
+
+// Load Students
+let students = JSON.parse(
+    localStorage.getItem("students") || "[]"
+);
+
+// Load Fees
+let fees = JSON.parse(
+    localStorage.getItem("fees") || "[]"
+);
+
+
+// Load Student Dropdown
+function loadFeesStudents() {
+
+    const select = document.getElementById("feesStudent");
+
+    students.forEach(student => {
+
+        const option = document.createElement("option");
+
+        option.value = student.id;
+        option.textContent = student.name + " (" + student.id + ")";
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+// Save Fees
+function saveFees() {
+
+    const studentId =
+        document.getElementById("feesStudent").value;
+
+    const totalFees = Number(
+        document.getElementById("totalFees").value
+    );
+
+    const paidAmount = Number(
+        document.getElementById("paidAmount").value
+    );
+
+    const paymentDate =
+        document.getElementById("paymentDate").value;
+
+    if (!studentId || !paymentDate) {
+        alert("Please select Student and Payment Date!");
+        return;
+    }
+
+    if (
+        !Number.isFinite(totalFees) ||
+        !Number.isFinite(paidAmount) ||
+        totalFees <= 0 ||
+        paidAmount < 0 ||
+        paidAmount > totalFees
+    ) {
+        alert("Please enter valid fee amounts!");
+        return;
+    }
+
+    const student = students.find(s =>
+        String(s.id) === String(studentId)
+    );
+
+    if (!student) {
+        alert("Student not found!");
+        return;
+    }
+
+    const existing = fees.find(f =>
+        String(f.studentId) === String(studentId)
+    );
+
+    if (existing) {
+
+        if (totalFees !== existing.totalFees) {
+            alert("Total Fees already exists. Keep the same Total Fees.");
+            return;
+        }
+
+        existing.paidAmount += paidAmount;
+
+        existing.payments.push({
+            amount: paidAmount,
+            date: paymentDate
+        });
+
+    } else {
+
+        fees.push({
+            studentId: studentId,
+            studentName: student.name,
+            totalFees: totalFees,
+            paidAmount: paidAmount,
+            payments: [
+                {
+                    amount: paidAmount,
+                    date: paymentDate
+                }
+            ]
+        });
+
+    }
+
+    localStorage.setItem(
+        "fees",
+        JSON.stringify(fees)
+    );
+
+    displayFees();
+
+    document.getElementById("paidAmount").value = "";
+    document.getElementById("paymentDate").value = "";
+
+    alert("Fees Saved Successfully!");
+
+}
+
+
+// Display Fees
+function displayFees() {
+
+    const table = document.getElementById("feesList");
+
+    table.innerHTML = "";
+
+    let total = 0;
+    let paid = 0;
+    let due = 0;
+
+    fees.forEach((item, index) => {
+
+        const remaining = item.totalFees - item.paidAmount;
+
+        total += item.totalFees;
+        paid += item.paidAmount;
+        due += remaining;
+
+        const row = document.createElement("tr");
+
+        [
+            item.studentName,
+            item.totalFees,
+            item.paidAmount,
+            remaining
+        ].forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        const actionCell = document.createElement("td");
+
+        const historyButton = document.createElement("button");
+
+        historyButton.textContent = "History";
+
+        historyButton.onclick = function() {
+            showPaymentHistory(index);
+        };
+
+        actionCell.appendChild(historyButton);
+
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+
+    });
+
+    document.getElementById("feesSummary").innerHTML = `
+        <p>Total Fees: ₹${total}</p>
+        <p>Total Paid: ₹${paid}</p>
+        <p>Total Due: ₹${due}</p>
+    `;
+
+}
+
+
+// Payment History
+function showPaymentHistory(index) {
+
+    const item = fees[index];
+
+    let message = "Payment History: " + item.studentName + "\n\n";
+
+    item.payments.forEach(payment => {
+
+        message +=
+            payment.date + " - ₹" + payment.amount + "\n";
+
+    });
+
+    alert(message);
+
+}
+
+
+// Start
+loadFeesStudents();
+displayFees();

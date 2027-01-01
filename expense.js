@@ -162,3 +162,14 @@ function editExpense(index) {
     editingExpenseId = item.id;
 
 }
+// Cancel Expense Edit
+function cancelExpenseEdit() {
+
+    editingExpenseId = null;
+
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseCategory").value = "";
+    document.getElementById("expenseAmount").value = "";
+    document.getElementById("expenseDate").value = "";
+
+}

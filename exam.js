@@ -149,4 +149,7 @@ function editExam(index) {
     document.getElementById("examDate").value = item.date;
 
     editingExamId = item.id;
+
+document.getElementById("examSubmitBtn").textContent =
+    "Update Exam";
 }

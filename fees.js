@@ -221,3 +221,33 @@ loadFeesStudents();
 displayFees();
 console.log("Students:", students);
 console.log("Total Students:", students.length);
+
+// Display Due Fees Report
+function displayDueFees() {
+
+    const table = document.getElementById("dueFeesList");
+
+    table.innerHTML = "";
+
+    fees.forEach(fee => {
+
+        const dueAmount = fee.totalFees - fee.paidAmount;
+
+        if (dueAmount > 0) {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${fee.studentName}</td>
+                <td>₹${fee.totalFees}</td>
+                <td>₹${fee.paidAmount}</td>
+                <td>₹${dueAmount}</td>
+            `;
+
+            table.appendChild(row);
+        }
+    });
+}
+
+// Load Due Fees Report
+displayDueFees();

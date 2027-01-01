@@ -1,4 +1,4 @@
-
+alert("Fees JS Loaded!");
 // Load Students
 let students = JSON.parse(
     localStorage.getItem("students") || "[]"

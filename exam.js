@@ -48,7 +48,6 @@ function addExam() {
     alert("Exam Added Successfully!");
 }
 
-// Display Exams
 function displayExams() {
 
     const table = document.getElementById("examList");
@@ -74,37 +73,28 @@ function displayExams() {
 
         const actionCell = document.createElement("td");
 
-// Edit Button
-const editButton = document.createElement("button");
+        // Edit Button
+        const editButton = document.createElement("button");
 
-editButton.textContent = "Edit";
+        editButton.textContent = "Edit";
 
-editButton.onclick = function() {
-    editExam(index);
-};
+        editButton.onclick = function() {
+            editExam(index);
+        };
 
-actionCell.appendChild(editButton);
+        actionCell.appendChild(editButton);
 
+        // Delete Button
+        const deleteButton = document.createElement("button");
 
-// Delete Button
-const deleteButton = document.createElement("button");
-
-deleteButton.textContent = "Delete";
-
-deleteButton.onclick = function() {
-    deleteExam(index);
-};
-
-actionCell.appendChild(deleteButton);
-
-row.appendChild(actionCell);
-table.appendChild(row);
+        deleteButton.textContent = "Delete";
 
         deleteButton.onclick = function() {
             deleteExam(index);
         };
 
         actionCell.appendChild(deleteButton);
+
         row.appendChild(actionCell);
 
         table.appendChild(row);

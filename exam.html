@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exam Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Exam Management</h2>
+
+    <div class="container">
+
+        <h3>Create New Exam</h3>
+
+        <input
+            type="text"
+            id="examName"
+            placeholder="Enter Exam Name"
+        >
+
+        <input
+            type="text"
+            id="examSubject"
+            placeholder="Enter Subject"
+        >
+
+        <select id="examClass">
+            <option value="">Select Class</option>
+            <option value="XI">Class XI</option>
+            <option value="XII">Class XII</option>
+        </select>
+
+        <input
+            type="date"
+            id="examDate"
+        >
+
+        <button onclick="addExam()">
+            Add Exam
+        </button>
+
+    </div>
+
+    <h3>Exam List</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Exam Name</th>
+                <th>Subject</th>
+                <th>Class</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="examList"></tbody>
+    </table>
+
+    <script src="exam.js?v=1"></script>
+
+</body>
+</html>

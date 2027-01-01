@@ -43,6 +43,8 @@ function addExam() {
     }
 
     editingExamId = null;
+document.getElementById("examSubmitBtn").textContent =
+    "Add Exam";
 
 } else {
 

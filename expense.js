@@ -173,3 +173,29 @@ function cancelExpenseEdit() {
     document.getElementById("expenseDate").value = "";
 
 }
+
+// Monthly Expense Report
+function showMonthlyExpense() {
+
+    const selectedMonth =
+        document.getElementById("expenseMonth").value;
+
+    if (!selectedMonth) {
+        alert("Please select a month!");
+        return;
+    }
+
+    let monthlyTotal = 0;
+
+    expenses.forEach(item => {
+
+        if (item.date.startsWith(selectedMonth)) {
+            monthlyTotal += item.amount;
+        }
+
+    });
+
+    document.getElementById("monthlyExpenseResult").textContent =
+        "Monthly Expense: ₹" + monthlyTotal;
+}
+

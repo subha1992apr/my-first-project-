@@ -135,6 +135,7 @@ function saveFees() {
 }
 
 
+
 // Display Fees
 function displayFees() {
 
@@ -164,15 +165,14 @@ function displayFees() {
         ].forEach(value => {
 
             const cell = document.createElement("td");
-
             cell.textContent = value;
-
             row.appendChild(cell);
 
         });
 
         const actionCell = document.createElement("td");
 
+        // History Button
         const historyButton = document.createElement("button");
 
         historyButton.textContent = "History";
@@ -182,6 +182,17 @@ function displayFees() {
         };
 
         actionCell.appendChild(historyButton);
+
+        // Receipt Button
+        const receiptButton = document.createElement("button");
+
+        receiptButton.textContent = "Receipt";
+
+        receiptButton.onclick = function() {
+            printFeeReceipt(index);
+        };
+
+        actionCell.appendChild(receiptButton);
 
         row.appendChild(actionCell);
 
@@ -196,6 +207,7 @@ function displayFees() {
     `;
 
 }
+
 
 
 // Payment History

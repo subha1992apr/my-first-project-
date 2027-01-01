@@ -130,3 +130,16 @@ function deleteExam(index) {
 
 // Initial Display
 displayExams();
+
+// Edit Exam
+function editExam(index) {
+
+    const item = exams[index];
+
+    document.getElementById("examName").value = item.name;
+    document.getElementById("examSubject").value = item.subject;
+    document.getElementById("examClass").value = item.class;
+    document.getElementById("examDate").value = item.date;
+
+    editingExamId = item.id;
+}

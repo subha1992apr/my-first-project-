@@ -74,9 +74,31 @@ function displayExams() {
 
         const actionCell = document.createElement("td");
 
-        const deleteButton = document.createElement("button");
+// Edit Button
+const editButton = document.createElement("button");
 
-        deleteButton.textContent = "Delete";
+editButton.textContent = "Edit";
+
+editButton.onclick = function() {
+    editExam(index);
+};
+
+actionCell.appendChild(editButton);
+
+
+// Delete Button
+const deleteButton = document.createElement("button");
+
+deleteButton.textContent = "Delete";
+
+deleteButton.onclick = function() {
+    deleteExam(index);
+};
+
+actionCell.appendChild(deleteButton);
+
+row.appendChild(actionCell);
+table.appendChild(row);
 
         deleteButton.onclick = function() {
             deleteExam(index);

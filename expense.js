@@ -3,7 +3,7 @@
 let expenses = JSON.parse(
     localStorage.getItem("expenses") || "[]"
 );
-
+let editingExpenseId = null;
 
 // Add Expense
 function addExpense() {
@@ -22,14 +22,30 @@ function addExpense() {
     }
 
     const expense = {
-        id: Date.now(),
-        name: name,
-        category: category,
-        amount: amount,
-        date: date
-    };
+    id: editingExpenseId || Date.now(),
+    name: name,
+    category: category,
+    amount: amount,
+    date: date
+};
+
+if (editingExpenseId !== null) {
+
+    const index = expenses.findIndex(
+        item => item.id === editingExpenseId
+    );
+
+    if (index !== -1) {
+        expenses[index] = expense;
+    }
+
+    editingExpenseId = null;
+
+} else {
 
     expenses.push(expense);
+
+}
 
     localStorage.setItem(
         "expenses",

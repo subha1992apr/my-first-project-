@@ -125,6 +125,7 @@ function saveFees() {
     );
 
     displayFees();
+    displayDueFees();
 
     document.getElementById("paidAmount").value = "";
     document.getElementById("paymentDate").value = "";

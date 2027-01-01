@@ -2,6 +2,7 @@
 let exams = JSON.parse(
     localStorage.getItem("exams") || "[]"
 );
+let editingExamId = null;
 
 // Add Exam
 function addExam() {
@@ -31,7 +32,23 @@ function addExam() {
         date: date
     };
 
+    if (editingExamId !== null) {
+
+    const index = exams.findIndex(
+        item => item.id === editingExamId
+    );
+
+    if (index !== -1) {
+        exams[index] = exam;
+    }
+
+    editingExamId = null;
+
+} else {
+
     exams.push(exam);
+
+}
 
     localStorage.setItem(
         "exams",

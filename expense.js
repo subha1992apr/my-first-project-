@@ -186,16 +186,36 @@ function showMonthlyExpense() {
     }
 
     let monthlyTotal = 0;
+    let categoryTotals = {};
 
     expenses.forEach(item => {
 
         if (item.date.startsWith(selectedMonth)) {
-            monthlyTotal += item.amount;
-        }
 
+            monthlyTotal += Number(item.amount);
+
+            if (!categoryTotals[item.category]) {
+                categoryTotals[item.category] = 0;
+            }
+
+            categoryTotals[item.category] += Number(item.amount);
+        }
     });
 
     document.getElementById("monthlyExpenseResult").textContent =
         "Monthly Expense: ₹" + monthlyTotal;
-}
 
+    let details = "";
+
+    for (let category in categoryTotals) {
+
+        details += `
+            <p>
+                ${category}: ₹${categoryTotals[category]}
+            </p>
+        `;
+    }
+
+    document.getElementById("monthlyExpenseDetails").innerHTML =
+        details || "No Expense Found!";
+}

@@ -3,7 +3,7 @@
 let students = JSON.parse(
     localStorage.getItem("students") || "[]"
 );
-
+alert("Total Students: " + students.length);
 // Load Fees
 let fees = JSON.parse(
     localStorage.getItem("fees") || "[]"

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Expense Management</h2>
+
+    <div class="container">
+
+        <h3>Add New Expense</h3>
+
+        <input type="text" id="expenseName"
+            placeholder="Expense Name">
+
+        <select id="expenseCategory">
+            <option value="">Select Category</option>
+            <option value="Teacher Salary">Teacher Salary</option>
+            <option value="Electricity">Electricity Bill</option>
+            <option value="Rent">Rent</option>
+            <option value="Stationery">Stationery</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <input type="number" id="expenseAmount"
+            placeholder="Enter Amount">
+
+        <input type="date" id="expenseDate">
+
+        <button onclick="addExpense()">Add Expense</button>
+
+    </div>
+
+    <h3>Expense Records</h3>
+
+    <h3 id="expenseSummary">Total Expense: ₹0</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Expense</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="expenseList"></tbody>
+    </table>
+
+    <script src="expense.js?v=1"></script>
+
+</body>
+</html>

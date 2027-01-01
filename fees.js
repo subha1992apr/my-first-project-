@@ -219,3 +219,5 @@ function showPaymentHistory(index) {
 // Start
 loadFeesStudents();
 displayFees();
+console.log("Students:", students);
+console.log("Total Students:", students.length);

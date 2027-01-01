@@ -51,3 +51,76 @@ function loadResultExams() {
 // Initial Load
 loadResultStudents();
 loadResultExams();
+
+// Save Result
+function saveResult() {
+
+    const studentId =
+        document.getElementById("resultStudent").value;
+
+    const examId =
+        document.getElementById("resultExam").value;
+
+    const subject =
+        document.getElementById("resultSubject").value.trim();
+
+    const fullMarks =
+        Number(document.getElementById("fullMarks").value);
+
+    const obtainedMarks =
+        Number(document.getElementById("obtainedMarks").value);
+
+    if (!studentId || !examId || !subject ||
+        !document.getElementById("fullMarks").value ||
+        !document.getElementById("obtainedMarks").value) {
+
+        alert("Please fill all fields!");
+        return;
+    }
+
+    if (
+        !Number.isFinite(fullMarks) ||
+        !Number.isFinite(obtainedMarks) ||
+        fullMarks <= 0 ||
+        obtainedMarks < 0 ||
+        obtainedMarks > fullMarks
+    ) {
+        alert("Please enter valid marks!");
+        return;
+    }
+
+    const student = students.find(
+        item => String(item.id) === String(studentId)
+    );
+
+    const exam = exams.find(
+        item => String(item.id) === String(examId)
+    );
+
+    if (!student || !exam) {
+        alert("Student or Exam not found!");
+        return;
+    }
+
+    const result = {
+        id: Date.now(),
+        studentId: student.id,
+        studentName: student.name,
+        examId: exam.id,
+        examName: exam.name,
+        subject: subject,
+        fullMarks: fullMarks,
+        obtainedMarks: obtainedMarks,
+        percentage: (obtainedMarks / fullMarks) * 100
+    };
+
+    results.push(result);
+
+    localStorage.setItem(
+        "results",
+        JSON.stringify(results)
+    );
+
+    alert("Result Saved Successfully!");
+
+}

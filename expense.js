@@ -94,6 +94,16 @@ function displayExpenses() {
         });
 
         const actionCell = document.createElement("td");
+// Edit Button
+const editButton = document.createElement("button");
+
+editButton.textContent = "Edit";
+
+editButton.onclick = function() {
+    editExpense(index);
+};
+
+actionCell.appendChild(editButton);
 
         const deleteButton = document.createElement("button");
 
@@ -138,3 +148,17 @@ function deleteExpense(index) {
 
 // Initial Display
 displayExpenses();
+
+// Edit Expense
+function editExpense(index) {
+
+    const item = expenses[index];
+
+    document.getElementById("expenseName").value = item.name;
+    document.getElementById("expenseCategory").value = item.category;
+    document.getElementById("expenseAmount").value = item.amount;
+    document.getElementById("expenseDate").value = item.date;
+
+    editingExpenseId = item.id;
+
+}

@@ -3,6 +3,7 @@
 let students = JSON.parse(
     localStorage.getItem("students") || "[]"
 );
+
 // Load Fees
 let fees = JSON.parse(
     localStorage.getItem("fees") || "[]"
@@ -13,6 +14,8 @@ let fees = JSON.parse(
 function loadFeesStudents() {
 
     const select = document.getElementById("feesStudent");
+
+    select.innerHTML = '<option value="">Select Student</option>';
 
     students.forEach(student => {
 
@@ -54,8 +57,7 @@ function saveFees() {
         !Number.isFinite(totalFees) ||
         !Number.isFinite(paidAmount) ||
         totalFees <= 0 ||
-        paidAmount < 0 ||
-        paidAmount > totalFees
+        paidAmount < 0
     ) {
         alert("Please enter valid fee amounts!");
         return;
@@ -76,43 +78,43 @@ function saveFees() {
 
     if (existing) {
 
-    if (paidAmount > existing.totalFees + paidAmount) {
-        alert("Invalid Payment Amount!");
-        return;
-    }
+        const oldPaid = Number(existing.paidAmount) || 0;
 
-    existing.totalFees = totalFees;
-if (existing.paidAmount + paidAmount > totalFees) {
-    alert("Paid Amount cannot exceed Total Fees!");
-    return;
-}
+        if (oldPaid + paidAmount > totalFees) {
+            alert("Paid Amount cannot exceed Total Fees!");
+            return;
+        }
 
-    existing.paidAmount += paidAmount;
+        existing.totalFees = totalFees;
+        existing.paidAmount = oldPaid + paidAmount;
 
-    if (!existing.payments) {
-        existing.payments = [];
-    }
+        if (!existing.payments) {
+            existing.payments = [];
+        }
 
-    existing.payments.push({
-        amount: paidAmount,
-        date: paymentDate
-    });
-
-}
+        if (paidAmount > 0) {
+            existing.payments.push({
+                amount: paidAmount,
+                date: paymentDate
+            });
+        }
 
     } else {
+
+        if (paidAmount > totalFees) {
+            alert("Paid Amount cannot exceed Total Fees!");
+            return;
+        }
 
         fees.push({
             studentId: studentId,
             studentName: student.name,
             totalFees: totalFees,
             paidAmount: paidAmount,
-            payments: [
-                {
-                    amount: paidAmount,
-                    date: paymentDate
-                }
-            ]
+            payments: paidAmount > 0 ? [{
+                amount: paidAmount,
+                date: paymentDate
+            }] : []
         });
 
     }
@@ -202,7 +204,7 @@ function showPaymentHistory(index) {
 
     let message = "Payment History: " + item.studentName + "\n\n";
 
-    item.payments.forEach(payment => {
+    (item.payments || []).forEach(payment => {
 
         message +=
             payment.date + " - ₹" + payment.amount + "\n";

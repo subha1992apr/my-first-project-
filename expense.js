@@ -1,0 +1,124 @@
+
+// Load Expenses
+let expenses = JSON.parse(
+    localStorage.getItem("expenses") || "[]"
+);
+
+
+// Add Expense
+function addExpense() {
+
+    const name = document.getElementById("expenseName").value.trim();
+
+    const category = document.getElementById("expenseCategory").value;
+
+    const amount = Number(document.getElementById("expenseAmount").value);
+
+    const date = document.getElementById("expenseDate").value;
+
+    if (!name || !category || !date || amount <= 0 || !Number.isFinite(amount)) {
+        alert("Please enter valid expense details!");
+        return;
+    }
+
+    const expense = {
+        id: Date.now(),
+        name: name,
+        category: category,
+        amount: amount,
+        date: date
+    };
+
+    expenses.push(expense);
+
+    localStorage.setItem(
+        "expenses",
+        JSON.stringify(expenses)
+    );
+
+    displayExpenses();
+
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseCategory").value = "";
+    document.getElementById("expenseAmount").value = "";
+    document.getElementById("expenseDate").value = "";
+
+    alert("Expense Added Successfully!");
+}
+
+
+// Display Expenses
+function displayExpenses() {
+
+    const table = document.getElementById("expenseList");
+
+    table.innerHTML = "";
+
+    let total = 0;
+
+    expenses.forEach((item, index) => {
+
+        total += item.amount;
+
+        const row = document.createElement("tr");
+
+        [
+            item.name,
+            item.category,
+            "₹" + item.amount,
+            item.date
+        ].forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        const actionCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = function() {
+            deleteExpense(index);
+        };
+
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+
+    });
+
+    document.getElementById("expenseSummary").textContent =
+        "Total Expense: ₹" + total;
+
+}
+
+
+// Delete Expense
+function deleteExpense(index) {
+
+    if (confirm("Are you sure you want to delete this expense?")) {
+
+        expenses.splice(index, 1);
+
+        localStorage.setItem(
+            "expenses",
+            JSON.stringify(expenses)
+        );
+
+        displayExpenses();
+
+    }
+
+}
+
+
+// Initial Display
+displayExpenses();

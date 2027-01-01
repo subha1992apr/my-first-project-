@@ -264,3 +264,51 @@ function displayDueFees() {
 
 // Load Due Fees Report
 displayDueFees();
+
+
+// Print Fee Receipt
+function printFeeReceipt(index) {
+
+    const item = fees[index];
+
+    const receiptWindow = window.open("", "_blank");
+
+    if (!receiptWindow) {
+        alert("Please allow pop-ups to print receipt.");
+        return;
+    }
+
+    receiptWindow.document.write(`
+        <html>
+        <head>
+            <title>Fee Receipt</title>
+        </head>
+        <body>
+            <h2>Fee Payment Receipt</h2>
+            <hr>
+
+            <p>Student Name: ${item.studentName}</p>
+            <p>Student ID: ${item.studentId}</p>
+            <p>Total Fees: ₹${item.totalFees}</p>
+            <p>Total Paid: ₹${item.paidAmount}</p>
+            <p>Due Amount: ₹${item.totalFees - item.paidAmount}</p>
+
+            <hr>
+            <h3>Payment History</h3>
+            ${item.payments.map(payment => `
+                <p>Date: ${payment.date} | Amount: ₹${payment.amount}</p>
+            `).join("")}
+
+            <script>
+                window.onload = function() {
+                    window.print();
+                };
+            <\/script>
+        </body>
+        </html>
+    `);
+
+    receiptWindow.document.close();
+
+}
+

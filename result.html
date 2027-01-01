@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Result Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Result Management</h2>
+
+    <div class="container">
+
+        <h3>Enter Student Result</h3>
+
+        <label>Select Student</label>
+        <select id="resultStudent">
+            <option value="">Select Student</option>
+        </select>
+
+        <br><br>
+
+        <label>Select Exam</label>
+        <select id="resultExam">
+            <option value="">Select Exam</option>
+        </select>
+
+        <br><br>
+
+        <label>Subject</label>
+        <input
+            type="text"
+            id="resultSubject"
+            placeholder="Enter Subject"
+        >
+
+        <br><br>
+
+        <label>Full Marks</label>
+        <input
+            type="number"
+            id="fullMarks"
+            placeholder="Enter Full Marks"
+        >
+
+        <br><br>
+
+        <label>Obtained Marks</label>
+        <input
+            type="number"
+            id="obtainedMarks"
+            placeholder="Enter Obtained Marks"
+        >
+
+        <br><br>
+
+        <button onclick="saveResult()">
+            Save Result
+        </button>
+
+    </div>
+
+    <h3>Result List</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Exam</th>
+                <th>Subject</th>
+                <th>Full Marks</th>
+                <th>Obtained Marks</th>
+                <th>Percentage</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="resultList"></tbody>
+    </table>
+
+    <script src="result.js?v=1"></script>
+
+</body>
+</html>

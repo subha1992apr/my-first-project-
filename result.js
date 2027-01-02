@@ -121,6 +121,8 @@ function saveResult() {
         JSON.stringify(results)
     );
 
+    displayResults();
+
     alert("Result Saved Successfully!");
 
 }

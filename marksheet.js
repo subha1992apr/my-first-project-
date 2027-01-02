@@ -108,6 +108,10 @@ ${student.photo ?
 
             <h3>Total Marks: ${totalObtained} / ${totalFullMarks}</h3>
             <h3>Overall Percentage: ${percentage.toFixed(2)}%</h3>
+<div style="margin-top:60px; text-align:right;">
+    <p>________________________</p>
+    <p>Teacher's Signature</p>
+</div>
 
             <button onclick="window.print()">Print Marksheet</button>
         </div>

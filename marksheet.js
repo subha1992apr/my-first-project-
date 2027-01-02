@@ -62,7 +62,14 @@ function generateMarksheet() {
 
     let html = `
         <div class="container">
-            <h2>Student Marksheet</h2>
+            <h2>YOUR INSTITUTE NAME</h2>
+            <h3>STUDENT MARKSHEET</h3>
+${student.photo ? `
+    <img src="${student.photo}"
+         width="100"
+         height="100"
+         style="border-radius:50%; object-fit:cover;">
+` : ""}
             <h3>Student Name: ${student.name}</h3>
             <p>Student ID: ${student.id}</p>
 

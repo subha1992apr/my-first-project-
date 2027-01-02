@@ -32,3 +32,78 @@ function loadMarksheetStudents() {
 
 // Initial Load
 loadMarksheetStudents();
+
+// Generate Marksheet
+function generateMarksheet() {
+
+    const studentId =
+        document.getElementById("marksheetStudent").value;
+
+    if (!studentId) {
+        alert("Please select a student!");
+        return;
+    }
+
+    const student = students.find(
+        item => String(item.id) === String(studentId)
+    );
+
+    const studentResults = results.filter(
+        item => String(item.studentId) === String(studentId)
+    );
+
+    if (studentResults.length === 0) {
+        alert("No Result Found!");
+        return;
+    }
+
+    let totalFullMarks = 0;
+    let totalObtained = 0;
+
+    let html = `
+        <div class="container">
+            <h2>Student Marksheet</h2>
+            <h3>Student Name: ${student.name}</h3>
+            <p>Student ID: ${student.id}</p>
+
+            <table>
+                <tr>
+                    <th>Exam</th>
+                    <th>Subject</th>
+                    <th>Full Marks</th>
+                    <th>Obtained</th>
+                    <th>Percentage</th>
+                </tr>
+    `;
+
+    studentResults.forEach(item => {
+
+        totalFullMarks += Number(item.fullMarks);
+        totalObtained += Number(item.obtainedMarks);
+
+        html += `
+            <tr>
+                <td>${item.examName}</td>
+                <td>${item.subject}</td>
+                <td>${item.fullMarks}</td>
+                <td>${item.obtainedMarks}</td>
+                <td>${Number(item.percentage).toFixed(2)}%</td>
+            </tr>
+        `;
+    });
+
+    const percentage =
+        (totalObtained / totalFullMarks) * 100;
+
+    html += `
+            </table>
+
+            <h3>Total Marks: ${totalObtained} / ${totalFullMarks}</h3>
+            <h3>Overall Percentage: ${percentage.toFixed(2)}%</h3>
+
+            <button onclick="window.print()">Print Marksheet</button>
+        </div>
+    `;
+
+    document.getElementById("marksheetArea").innerHTML = html;
+}

@@ -124,3 +124,73 @@ function saveResult() {
     alert("Result Saved Successfully!");
 
 }
+
+// Display Results
+function displayResults() {
+
+    const table = document.getElementById("resultList");
+
+    table.innerHTML = "";
+
+    results.forEach((item, index) => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            item.studentName,
+            item.examName,
+            item.subject,
+            item.fullMarks,
+            item.obtainedMarks,
+            item.percentage.toFixed(2) + "%"
+        ];
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        const actionCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = function() {
+            deleteResult(index);
+        };
+
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+
+    });
+}
+
+
+// Delete Result
+function deleteResult(index) {
+
+    if (confirm("Delete this result?")) {
+
+        results.splice(index, 1);
+
+        localStorage.setItem(
+            "results",
+            JSON.stringify(results)
+        );
+
+        displayResults();
+    }
+}
+
+
+// Initial Display
+displayResults();
